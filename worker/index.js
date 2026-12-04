@@ -112,6 +112,32 @@ async function rodar(env) {
   }
 }
 
+const MODELOS = ['@cf/google/gemma-4-26b-a4b-it', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'];
+
+async function flashcards(req, env) {
+  const b = await req.json().catch(() => ({}));
+  const texto = String(b.texto || '').slice(0, 40000).trim(), n = Math.min(40, Math.max(3, +b.n || 15)), tema = String(b.tema || '').slice(0, 120);
+  if (texto.length < 40) return json({ erro: 'Material muito curto' }, 400);
+  const dia = 'fc:' + new Date().toISOString().slice(0, 10), usado = +(await env.ORG.get(dia)) || 0;
+  if (usado >= 150) return json({ erro: 'Limite de hoje atingido, tente amanhã' }, 429);
+  await env.ORG.put(dia, String(usado + 1), { expirationTtl: 172800 });
+  const sys = 'Você cria flashcards de estudo em português do Brasil para estudantes universitários. Use só o conteúdo do material. Cada cartão tem uma pergunta curta e objetiva na frente e uma resposta clara de 1 a 3 frases no verso. Cubra conceitos, definições, fórmulas e relações importantes, sem repetir. Responda apenas com um array JSON no formato [{"f":"pergunta","v":"resposta"}], sem texto antes ou depois.';
+  const user = `${tema ? 'Disciplina/tema: ' + tema + '\n' : ''}Crie ${n} flashcards a partir deste material:\n\n${texto}`;
+  let ult = '';
+  for (const m of MODELOS) {
+    try {
+      const r = await env.AI.run(m, { messages: [{ role: 'system', content: sys }, { role: 'user', content: user }], max_completion_tokens: 4000, max_tokens: 4000, temperature: 0.3 });
+      const out = (r && (r.choices?.[0]?.message?.content ?? r.response)) || '';
+      const tx = typeof out === 'string' ? out : JSON.stringify(out), i = tx.indexOf('['), j = tx.lastIndexOf(']');
+      const arr = JSON.parse(tx.slice(i, j + 1));
+      const cards = arr.map(c => ({ f: String(c.f || c.frente || c.pergunta || '').trim(), v: String(c.v || c.verso || c.resposta || '').trim() })).filter(c => c.f && c.v).slice(0, n);
+      if (cards.length) return json({ cards });
+      ult = 'resposta vazia';
+    } catch (e) { ult = String(e && e.message || e); }
+  }
+  return json({ erro: 'Não consegui gerar: ' + ult }, 502);
+}
+
 export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: H });
@@ -122,6 +148,7 @@ export default {
       if (req.method === 'GET' && p[0] === 'pend') return await pend(p[1], env);
       if (req.method === 'DELETE' && p[0] === 'u') return await apagar(p[1], env);
       if ((req.method === 'GET' || req.method === 'PUT') && p[0] === 'b') return await backup(req, p[1] || '', env);
+      if (req.method === 'POST' && p[0] === 'fc') return await flashcards(req, env);
       if (p.length === 0) return json({ ok: true, app: 'organiza' });
       return json({ erro: 'rota' }, 404);
     } catch (e) {
