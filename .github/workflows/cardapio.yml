@@ -1,9 +1,6 @@
 name: Atualizar cardápio do RU
 
 on:
-  schedule:
-    - cron: "17 9 * * *"
-    - cron: "17 13 * * 1"
   workflow_dispatch:
 
 permissions:
