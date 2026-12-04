@@ -306,7 +306,7 @@ try{const p=padrao(),l=JSON.parse(localStorage.getItem(K)||'{}');S=Object.assign
  if(!S.ic.relMig){Object.entries(S.ic.rel||{}).forEach(([k,r])=>{if(r&&(r.texto||r.link))S.ic.rels.push({id:uid(),de:k,ate:ymd(addD(pd(k),6)),titulo:'Relatório semanal',texto:r.texto||'',link:r.link||''})});S.ic.relMig=1}}catch(e){S=padrao()}
 const gravar=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const salvar=()=>{gravar();agSync();agBk()};
-const API='https://organiza.pablocasagrandeph.workers.dev',VERSAO='0.7';
+const API='https://organiza.pablocasagrandeph.workers.dev',VERSAO='0.7.1';
 const MARCOSC=[[10,'10 dias'],[5,'5 dias'],[2,'2 dias'],[1,'1 dia'],[0,'No dia']];
 const ui={view:'inicio',cal:new Date(hoje().getFullYear(),hoje().getMonth(),1),aba:'d',fac:'disc',fin:hojeK().slice(0,7),ruDia:null,diaK:null,tr:null,aberta:{},exN:null,relK:null,trocaI:0,trocaQ:''};
 let CARD=null;
@@ -471,12 +471,25 @@ function modalFcGerar(){const d=S.fc.decks.find(x=>x.id===ui.fcDeck);
  <div id="fcNovo"><label class="fld"><span>Nome do baralho</span><input id="fcNome" placeholder="Ex.: Física I – Cinemática"></label>
  <label class="fld"><span>Disciplina (opcional)</span><select id="fcDisc"><option value="">—</option>${S.disc.map(x=>`<option value="${x.id}">${esc(x.nome)}</option>`).join('')}</select></label></div>`}
  <label class="fld"><span>Material de estudo</span><textarea id="fcTx" rows="7" placeholder="Cole aqui o resumo, as anotações ou o texto dos slides"></textarea></label>
- <label class="fld"><span>Ou anexe um arquivo</span><input type="file" id="fcArq" accept=".pdf,.txt,.md,application/pdf,text/plain"><small>PDF com texto (slides, apostilas) ou TXT. PDF escaneado como imagem não funciona.</small></label>
+ <label class="fld"><span>Ou anexe um arquivo</span><input type="file" id="fcArq" accept=".pdf,.txt,.md,application/pdf,text/plain"><small>PDF (slides, apostilas, livros) ou TXT. PDF escaneado também funciona, só demora mais.</small></label>
+ <div class="fld"><span>Páginas do PDF (opcional)</span><div class="add" style="margin:0"><input id="fcDe" inputmode="numeric" placeholder="de" aria-label="Da página"><input id="fcAte" inputmode="numeric" placeholder="até" aria-label="Até a página"></div><small>Pra livro, coloque as páginas do capítulo (número da página no leitor de PDF). Até 40 páginas, ou 15 se for escaneado.</small></div>
  <label class="fld"><span>Quantos cartões</span><select id="fcN">${[10,15,20,30].map(n=>`<option${n===15?' selected':''}>${n}</option>`).join('')}</select></label>
  <p id="fcSt" class="sm" aria-live="polite"></p>
  <div class="acts"><button class="bt sec" data-a="fechar">Cancelar</button><button class="bt" id="fcGo" data-a="fcGo">Gerar</button></div>`}
-async function lerPdf(f){const pdfjs=await import('./lib/pdf.min.js');pdfjs.GlobalWorkerOptions.workerSrc=new URL('lib/pdf.worker.min.js',location.href).href;
- const doc=await pdfjs.getDocument({data:await f.arrayBuffer()}).promise;let t='';for(let i=1;i<=Math.min(doc.numPages,80)&&t.length<45000;i++){const pg=await doc.getPage(i),c=await pg.getTextContent();t+=c.items.map(x=>x.str).join(' ')+'\n'}return t}
+const ERRU=m=>Object.assign(new Error(m),{u:1});
+async function lerPdf(f,de,ate,st){const pdfjs=await import('./lib/pdf.min.js');pdfjs.GlobalWorkerOptions.workerSrc=new URL('lib/pdf.worker.min.js',location.href).href;
+ const doc=await pdfjs.getDocument({data:await f.arrayBuffer()}).promise,N=doc.numPages;
+ if(!de&&N>40)throw ERRU(`Esse PDF tem ${N} páginas. Coloque em “Páginas” o intervalo do capítulo que quer estudar (até 40 páginas).`);
+ de=Math.min(N,Math.max(1,de||1));ate=Math.min(N,ate||N);if(ate<de)throw ERRU('O intervalo de páginas não bate: o “até” tem que ser maior que o “de”.');if(ate-de>=40)ate=de+39;
+ let t='';for(let i=de;i<=ate&&t.length<45000;i++){st(`Lendo página ${i}…`);const c=await (await doc.getPage(i)).getTextContent();t+=c.items.map(x=>x.str).join(' ')+'\n'}
+ if((t.match(/[A-Za-zÀ-ú]/g)||[]).length>=50*(ate-de+1))return t;
+ if(ate-de>=15)ate=de+14;
+ if(!window.Tesseract)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='lib/ocr/tesseract.min.js';sc.onload=ok;sc.onerror=()=>no(ERRU('Não consegui carregar o leitor de imagens. Confira a internet.'));document.head.appendChild(sc)});
+ st('Esse PDF é escaneado (imagem). Preparando o reconhecimento de texto…');const base=new URL('lib/ocr/',location.href).href;
+ const w=await Tesseract.createWorker('por',1,{workerPath:base+'worker.min.js',corePath:base,langPath:base.slice(0,-1),gzip:true});t='';
+ try{for(let i=de;i<=ate;i++){st(`Reconhecendo o texto da página ${i} (${i-de+1} de ${ate-de+1})… pode levar alguns segundos por página.`);const pg=await doc.getPage(i),vp=pg.getViewport({scale:2}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+  await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;t+=(await w.recognize(cv)).data.text+'\n'}}finally{await w.terminate()}
+ if((t.match(/[A-Za-zÀ-ú]/g)||[]).length<100)throw ERRU('Não achei texto nessas páginas, nem reconhecendo a imagem. Tente outras páginas ou cole o texto.');return t}
 function fcPrompt(tx,n){return `Crie ${n} flashcards de estudo em português a partir do material abaixo. Uma linha por cartão, no formato: pergunta | resposta. Sem numeração e sem texto extra.\n\n${tx}`}
 function fcSalvar(cards){let d=S.fc.decks.find(x=>x.id===ui.fcDeck);
  if(!d){const nome=($('#fcNome')?.value||'').trim(),disc=$('#fcDisc')?.value||'',ds=S.disc.find(x=>x.id===disc);d={id:uid(),nome:nome||(ds?ds.nome:'Flashcards'),disc,cards:[]};S.fc.decks.push(d)}
@@ -911,8 +924,9 @@ tEd:d=>{const t=S.tasks.find(x=>x.id===d.id),rep=t.per==='d'&&t.dias&&t.dias.len
 fcGerar:d=>{ui.fcDeck=d.id||'';abrir(modalFcGerar)},
 fcGo:async()=>{const st=$('#fcSt'),b=$('#fcGo'),sel=$('#fcDeck');if(sel)ui.fcDeck=sel.value;let tx=$('#fcTx').value.trim();const f=$('#fcArq').files[0],n=+$('#fcN').value;
  b.disabled=true;st.textContent='Lendo o material…';
- try{if(f)tx+=(tx?'\n\n':'')+(/\.pdf$/i.test(f.name)||f.type==='application/pdf'?await lerPdf(f):await f.text())}catch(e){b.disabled=false;return st.textContent='Não consegui ler o arquivo. Se for PDF escaneado, cole o texto.'}
- tx=tx.replace(/[ \t]+/g,' ').trim();if(tx.length<40){b.disabled=false;return st.textContent='Coloque mais material (pelo menos um parágrafo).'}
+ const sts=m=>{const x=$('#fcSt');if(x)x.textContent=m},de=Math.round(num($('#fcDe').value))||0,ate=Math.round(num($('#fcAte').value))||0;
+ try{if(f)tx+=(tx?'\n\n':'')+(/\.pdf$/i.test(f.name)||f.type==='application/pdf'?await lerPdf(f,de,ate,sts):await f.text())}catch(e){b.disabled=false;return st.textContent=e.u?e.message:'Não consegui ler o arquivo. Tente de novo ou cole o texto.'}
+ tx=tx.replace(/[ \t]+/g,' ').trim();if(tx.length<40){b.disabled=false;return st.textContent='Coloque mais material (pelo menos um parágrafo). O título do livro não basta: cole o texto ou anexe o PDF.'}
  if(tx.length>40000)tx=tx.slice(0,40000);ui.fcTx=tx;ui.fcNq=n;st.textContent='Gerando os cartões… pode levar uns 30 segundos.';
  const ds=S.disc.find(x=>x.id===($('#fcDisc')?.value||(S.fc.decks.find(y=>y.id===ui.fcDeck)||{}).disc)),tema=(S.fc.decks.find(y=>y.id===ui.fcDeck)||{}).nome||$('#fcNome')?.value||(ds&&ds.nome)||'';
  try{const r=await fetch(API+'/fc',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({texto:tx,n,tema})}),j=await r.json();if(!r.ok||!j.cards)throw new Error(j.erro||'erro');
