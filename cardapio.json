@@ -1,0 +1,965 @@
+{
+ "atualizado": "2026-12-04T14:45+00:00",
+ "fonte": "https://www.ufrgs.br/prae/cardapio-restaurante-universitario/",
+ "rus": [
+  {
+   "id": "RU01",
+   "nome": "RU01 - RU CENTRO",
+   "endereco": "Av. João Pessoa, 41 – Centro Histórico",
+   "dias": {
+    "2026-11-30": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Bife de frango ao sugo",
+       "Grão de bico ao curry",
+       "Aipim",
+       "Salada Verde",
+       "Beterraba",
+       "Molho Mostarda e mel",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-01": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Carne bovina moída com chuchu e milho",
+       "Bolinho de soja",
+       "Moranga assada com alecrim",
+       "Salada Verde",
+       "Abobrinha c/cebolinha",
+       "Molho Rose",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-02": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Carioca",
+       "Strogonoff bovino",
+       "Strogonoff de proteína de soja",
+       "Batata palha",
+       "Salada Verde",
+       "Rabanete",
+       "Molho de Pimenta",
+       "Doce / Fruta"
+      ]
+     }
+    },
+    "2026-12-03": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Lentilha",
+       "Carré suíno",
+       "Hambúrguer de feijões coloridos",
+       "Repolho refogado",
+       "Salada Verde",
+       "Vinagrete de pepino",
+       "Molho de Alho",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-04": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Sobrecoxa de frango assada",
+       "Tortinha de lentilha com legumes",
+       "Macarrão com manjericão e tomate",
+       "Salada Verde",
+       "Cenoura",
+       "Molho Agridoce",
+       "Fruta"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "RU01ANEXO",
+   "nome": "RU01 Anexo - RU CENTRO ANEXO / André da Rocha",
+   "endereco": "Rua André da Rocha, 59 - Centro Histórico",
+   "dias": {
+    "2026-11-30": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Bife de frango ao sugo",
+       "Grão de bico ao curry",
+       "Aipim",
+       "Salada Verde",
+       "Beterraba",
+       "Molho Mostarda e mel",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:15–19:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Sobrecoxa de frango assada",
+       "Lasanha de abobrinha proteína de soja",
+       "Batata doce assada",
+       "Salada Verde",
+       "Cenoura",
+       "Molho de Ervas",
+       "Doce / Fruta"
+      ]
+     }
+    },
+    "2026-12-01": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Carne bovina moída com chuchu e milho",
+       "Bolinho de soja",
+       "Moranga assada com alecrim",
+       "Salada Verde",
+       "Abobrinha c/cebolinha",
+       "Molho Rose",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:15–19:00",
+      "pratos": [
+       "Arroz branco/ Integral",
+       "Feijão Preto",
+       "Filé de peixe empanado",
+       "Tortinha de grão de bico e legumes",
+       "Purê de batatas",
+       "Salada Verde",
+       "Beterraba",
+       "Molho de Alho",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-02": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Carioca",
+       "Strogonoff bovino",
+       "Strogonoff de proteína de soja",
+       "Batata palha",
+       "Salada Verde",
+       "Rabanete",
+       "Molho de Pimenta",
+       "Doce / Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:15–19:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Carioca",
+       "Filé de frango grelhado",
+       "Mix de grãos",
+       "Polenta mole",
+       "Salada Verde",
+       "Chuchu com hortelã",
+       "Molho Mostarda e mel",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-03": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Lentilha",
+       "Carré suíno",
+       "Hambúrguer de feijões coloridos",
+       "Repolho refogado",
+       "Salada Verde",
+       "Vinagrete de pepino",
+       "Molho de Alho",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:15–19:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Bife de frango empanado",
+       "Proteína de soja com azeitona",
+       "Couve ao alho",
+       "Salada Verde",
+       "Abobrinha com milho",
+       "Molho Vinagrete",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-04": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Sobrecoxa de frango assada",
+       "Tortinha de lentilha com legumes",
+       "Macarrão com manjericão e tomate",
+       "Salada Verde",
+       "Cenoura",
+       "Molho Agridoce",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:15–19:00",
+      "pratos": [
+       "Arroz branco/ Integral",
+       "Lentilha",
+       "Frango xadrez",
+       "Feijões coloridos com pimentão",
+       "Vagem com cenoura",
+       "Salada Verde",
+       "Rabanete",
+       "Molho Rose",
+       "Fruta"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "RU02",
+   "nome": "RU02 - RU SAÚDE",
+   "endereco": "Av. Ramiro Barcelos, 2500 – Santa Cecília",
+   "dias": {
+    "2026-11-30": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Bife de frango ao sugo",
+       "Grão de bico ao curry",
+       "Aipim",
+       "Salada Verde",
+       "Beterraba",
+       "Molho Mostarda e mel",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Sobrecoxa de frango assada",
+       "Lasanha de abobrinha proteína de soja",
+       "Batata doce assada",
+       "Salada Verde",
+       "Cenoura",
+       "Molho de Ervas",
+       "Doce / Fruta"
+      ]
+     }
+    },
+    "2026-12-01": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Carne bovina moída com chuchu e milho",
+       "Bolinho de soja",
+       "Moranga assada com alecrim",
+       "Salada Verde",
+       "Abobrinha c/cebolinha",
+       "Molho Rose",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz branco/ Integral",
+       "Feijão Preto",
+       "Filé de peixe empanado",
+       "Tortinha de grão de bico e legumes",
+       "Purê de batatas",
+       "Salada Verde",
+       "Beterraba",
+       "Molho de Alho",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-02": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Carioca",
+       "Strogonoff bovino",
+       "Strogonoff de proteína de soja",
+       "Batata palha",
+       "Salada Verde",
+       "Rabanete",
+       "Molho de Pimenta",
+       "Doce / Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Carioca",
+       "Filé de frango grelhado",
+       "Mix de grãos",
+       "Polenta mole",
+       "Salada Verde",
+       "Chuchu com hortelã",
+       "Molho Mostarda e mel",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-03": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Lentilha",
+       "Carré suíno",
+       "Hambúrguer de feijões coloridos",
+       "Repolho refogado",
+       "Salada Verde",
+       "Vinagrete de pepino",
+       "Molho de Alho",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Carne bovina moída com azeitona",
+       "Proteína de soja com azeitona",
+       "Couve ao alho",
+       "Salada Verde",
+       "Abobrinha com milho",
+       "Molho Vinagrete",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-04": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Sobrecoxa de frango assada",
+       "Tortinha de lentilha com legumes",
+       "Macarrão com manjericão e tomate",
+       "Salada Verde",
+       "Cenoura",
+       "Molho Agridoce",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz branco/ Integral",
+       "Lentilha",
+       "Frango xadrez",
+       "Feijões coloridos com pimentão",
+       "Vagem com cenoura",
+       "Salada Verde",
+       "Rabanete",
+       "Molho Rose",
+       "Fruta"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "RU03",
+   "nome": "RU03 - RU VALE",
+   "endereco": "Av. Bento Gonçalves, 9500 – Agronomia",
+   "dias": {
+    "2026-11-30": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Bife de frango ao sugo",
+       "Grão de bico ao curry",
+       "Aipim",
+       "Salada Verde",
+       "Beterraba",
+       "Molho Mostarda e mel",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-01": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Carne bovina moída com chuchu e milho",
+       "Bolinho de soja",
+       "Moranga assada com alecrim",
+       "Salada Verde",
+       "Abobrinha c/cebolinha",
+       "Molho Rose",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-02": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Carioca",
+       "Strogonoff bovino",
+       "Strogonoff de proteína de soja",
+       "Batata palha",
+       "Salada Verde",
+       "Rabanete",
+       "Molho de Pimenta",
+       "Doce / Fruta"
+      ]
+     }
+    },
+    "2026-12-03": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Lentilha",
+       "Carré suíno",
+       "Hambúrguer de feijões coloridos",
+       "Repolho refogado",
+       "Salada Verde",
+       "Vinagrete de pepino",
+       "Molho de Alho",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-04": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Sobrecoxa de frango assada",
+       "Tortinha de lentilha com legumes",
+       "Macarrão com manjericão e tomate",
+       "Salada Verde",
+       "Cenoura",
+       "Molho Agridoce",
+       "Fruta"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "RU04",
+   "nome": "RU04 - RU AGRONOMIA",
+   "endereco": "Av. Bento Gonçalves, 7712 – Agronomia",
+   "dias": {
+    "2026-11-30": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Bife de frango ao sugo",
+       "Grão de bico ao curry",
+       "Aipim",
+       "Salada Verde",
+       "Beterraba",
+       "Molho Mostarda e mel",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Sobrecoxa de frango assada",
+       "Lasanha de abobrinha proteína de soja",
+       "Batata doce assada",
+       "Salada Verde",
+       "Cenoura",
+       "Molho de Ervas",
+       "Doce / Fruta"
+      ]
+     }
+    },
+    "2026-12-01": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Carne bovina moída com chuchu e milho",
+       "Bolinho de soja",
+       "Moranga assada com alecrim",
+       "Salada Verde",
+       "Abobrinha c/cebolinha",
+       "Molho Rose",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz branco/ Integral",
+       "Feijão Preto",
+       "Filé de peixe empanado",
+       "Tortinha de grão de bico e legumes",
+       "Purê de batatas",
+       "Salada Verde",
+       "Beterraba",
+       "Molho de Alho",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-02": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Carioca",
+       "Strogonoff bovino",
+       "Strogonoff de proteína de soja",
+       "Batata palha",
+       "Salada Verde",
+       "Rabanete",
+       "Molho de Pimenta",
+       "Doce / Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Carioca",
+       "Filé de frango grelhado",
+       "Mix de grãos",
+       "Polenta mole",
+       "Salada Verde",
+       "Chuchu com hortelã",
+       "Molho Mostarda e mel",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-03": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Lentilha",
+       "Carré suíno",
+       "Hambúrguer de feijões coloridos",
+       "Repolho refogado",
+       "Salada Verde",
+       "Vinagrete de pepino",
+       "Molho de Alho",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Carne bovina moída com azeitona",
+       "Proteína de soja com azeitona",
+       "Couve ao alho",
+       "Salada Verde",
+       "Abobrinha com milho",
+       "Molho Vinagrete",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-04": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Sobrecoxa de frango assada",
+       "Tortinha de lentilha com legumes",
+       "Macarrão com manjericão e tomate",
+       "Salada Verde",
+       "Cenoura",
+       "Molho Agridoce",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz branco/ Integral",
+       "Lentilha",
+       "Frango xadrez",
+       "Feijões coloridos com pimentão",
+       "Vagem com cenoura",
+       "Salada Verde",
+       "Rabanete",
+       "Molho Rose",
+       "Fruta"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "RU05",
+   "nome": "RU05 - RU ESEFID",
+   "endereco": "Rua Felizardo, 750 – Jardim Botânico",
+   "dias": {
+    "2026-11-30": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Bife de frango ao sugo",
+       "Grão de bico ao curry",
+       "Aipim",
+       "Salada Verde",
+       "Beterraba",
+       "Molho Mostarda e mel",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Sobrecoxa de frango assada",
+       "Lasanha de abobrinha proteína de soja",
+       "Batata doce assada",
+       "Salada Verde",
+       "Cenoura",
+       "Molho de Ervas",
+       "Doce / Fruta"
+      ]
+     }
+    },
+    "2026-12-01": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Carne bovina moída com chuchu e milho",
+       "Bolinho de soja",
+       "Moranga assada com alecrim",
+       "Salada Verde",
+       "Abobrinha c/cebolinha",
+       "Molho Rose",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz branco/ Integral",
+       "Feijão Preto",
+       "Filé de peixe empanado",
+       "Tortinha de grão de bico e legumes",
+       "Purê de batatas",
+       "Salada Verde",
+       "Beterraba",
+       "Molho de Alho",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-02": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Carioca",
+       "Strogonoff bovino",
+       "Strogonoff de proteína de soja",
+       "Batata palha",
+       "Salada Verde",
+       "Rabanete",
+       "Molho de Pimenta",
+       "Doce / Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Carioca",
+       "Filé de frango grelhado",
+       "Mix de grãos",
+       "Polenta mole",
+       "Salada Verde",
+       "Chuchu com hortelã",
+       "Molho Mostarda e mel",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-03": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Lentilha",
+       "Carré suíno",
+       "Hambúrguer de feijões coloridos",
+       "Repolho refogado",
+       "Salada Verde",
+       "Vinagrete de pepino",
+       "Molho de Alho",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Carne bovina moída com azeitona",
+       "Proteína de soja com azeitona",
+       "Couve ao alho",
+       "Salada Verde",
+       "Abobrinha com milho",
+       "Molho Vinagrete",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-04": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Sobrecoxa de frango assada",
+       "Tortinha de lentilha com legumes",
+       "Macarrão com manjericão e tomate",
+       "Salada Verde",
+       "Cenoura",
+       "Molho Agridoce",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz branco/ Integral",
+       "Lentilha",
+       "Frango xadrez",
+       "Feijões coloridos com pimentão",
+       "Vagem com cenoura",
+       "Salada Verde",
+       "Rabanete",
+       "Molho Rose",
+       "Fruta"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "RU06",
+   "nome": "RU06 - RU VALE / Informática",
+   "endereco": "Av. Bento Gonçalves, 9500 – Agronomia",
+   "dias": {
+    "2026-11-30": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Bife de frango ao sugo",
+       "Grão de bico ao curry",
+       "Aipim",
+       "Salada Verde",
+       "Beterraba",
+       "Molho Mostarda e mel",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Sobrecoxa de frango assada",
+       "Lasanha de abobrinha proteína de soja",
+       "Batata doce assada",
+       "Salada Verde",
+       "Cenoura",
+       "Molho de Ervas",
+       "Doce / Fruta"
+      ]
+     }
+    },
+    "2026-12-01": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Carne bovina moída com chuchu e milho",
+       "Bolinho de soja",
+       "Moranga assada com alecrim",
+       "Salada Verde",
+       "Abobrinha c/cebolinha",
+       "Molho Rose",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz branco/ Integral",
+       "Feijão Preto",
+       "Filé de peixe empanado",
+       "Tortinha de grão de bico e legumes",
+       "Purê de batatas",
+       "Salada Verde",
+       "Beterraba",
+       "Molho de Alho",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-02": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Carioca",
+       "Strogonoff bovino",
+       "Strogonoff de proteína de soja",
+       "Batata palha",
+       "Salada Verde",
+       "Rabanete",
+       "Molho de Pimenta",
+       "Doce / Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Carioca",
+       "Filé de frango grelhado",
+       "Mix de grãos",
+       "Polenta mole",
+       "Salada Verde",
+       "Chuchu com hortelã",
+       "Molho Mostarda e mel",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-03": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Lentilha",
+       "Carré suíno",
+       "Hambúrguer de feijões coloridos",
+       "Repolho refogado",
+       "Salada Verde",
+       "Vinagrete de pepino",
+       "Molho de Alho",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Bife de frango empanado",
+       "Proteína de soja com azeitona",
+       "Couve ao alho",
+       "Salada Verde",
+       "Abobrinha com milho",
+       "Molho Vinagrete",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-04": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Preto",
+       "Sobrecoxa de frango assada",
+       "Tortinha de lentilha com legumes",
+       "Macarrão com manjericão e tomate",
+       "Salada Verde",
+       "Cenoura",
+       "Molho Agridoce",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz branco/ Integral",
+       "Lentilha",
+       "Frango xadrez",
+       "Feijões coloridos com pimentão",
+       "Vagem com cenoura",
+       "Salada Verde",
+       "Rabanete",
+       "Molho Rose",
+       "Fruta"
+      ]
+     }
+    }
+   }
+  }
+ ]
+}
