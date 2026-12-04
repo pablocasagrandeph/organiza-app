@@ -1,6 +1,9 @@
 name: Atualizar cardápio do RU
 
 on:
+  push:
+    paths:
+      - pagina.html
   workflow_dispatch:
 
 permissions:
@@ -15,8 +18,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install beautifulsoup4
-      - name: Baixar página da UFRGS
-        run: curl -4 -sS -L --retry 4 --retry-delay 20 --retry-all-errors --connect-timeout 45 --max-time 120 -A "Mozilla/5.0" -o pagina.html https://www.ufrgs.br/prae/cardapio-restaurante-universitario/
       - run: python scripts/cardapio.py pagina.html
       - name: Salvar se mudou
         run: |
