@@ -403,6 +403,7 @@ function ajustes(){const n=S.notif,perm=('Notification' in window)?Notification.
  ${sw('habitos','Hábitos pendentes','Às 20h, se faltar algum.')}
  ${sw('agua','Beber água','Lembrete durante o dia.')}
  ${n.agua?`<label class="fld" style="margin-top:8px"><span>A cada</span><select data-c="aguaH">${[1,2,3,4].map(h=>`<option value="${h}"${n.aguaH==h?' selected':''}>${h} hora${h>1?'s':''}</option>`).join('')}</select></label>`:''}
+ ${pushOn()?`<button class="bt sec full" data-a="nTeste">Testar notificação</button>`:''}
  <p class="sm mut">Prazos e contas avisam às 9h; hábitos às 20h.</p></section>
  <section class="card"><h2>Backup</h2>
  ${S.bk?`<p class="sm"><b>Backup automático ativo.</b> ${S.bk.quando?'Último: '+new Date(S.bk.quando).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})+'.':'Ainda não enviado.'}</p><p class="sm mut">Criptografado com o teu código: só quem tem o código consegue abrir. Feito uma vez por dia, se algo mudou, e quando o app atualiza.</p>
@@ -450,6 +451,7 @@ function lembretes(){const n=S.notif,L=[],h0=addD(hoje(),0),at=(d,hh)=>new Date(
  if(n.tickets&&S.ru.tickets<=S.ru.min){const d=Date.now()<at(h0,12)?h0:addD(h0,1);L.push({k:'t:'+ymd(d),t:at(d,12),ti:'Poucos tickets do RU',b:`Restam ${S.ru.tickets}.`})}
  if(n.habitos&&S.habitos.length)for(let i=0;i<7;i++){const d=addD(h0,i),f=i?S.habitos:S.habitos.filter(h=>!h.feitos[hk]);if(f.length)L.push({k:'h:'+ymd(d),t:at(d,20),ti:'Hábitos de hoje',b:i?'Não esqueça de marcar teus hábitos.':'Faltam: '+f.map(h=>h.nome).join(', ')})}
  if(n.agua)for(let i=0;i<7;i++){const d=addD(h0,i);for(let hh=8;hh<22;hh+=n.aguaH)L.push({k:`a:${ymd(d)}:${hh}`,t:at(d,hh),ti:'Hora de beber água',b:'Um copo agora.'})}
+ if(S.push&&S.push.teste>Date.now())L.push({k:'teste:'+S.push.teste,t:S.push.teste,ti:'Teste do Organiza',b:'Se você está vendo isto, as notificações funcionam!'});
  return L.sort((a,b)=>a.t-b.t).slice(0,700)}
 let TS=null,TB=null,BKC=null;
 function agSync(){clearTimeout(TS);TS=setTimeout(()=>sync(),3000)}
@@ -551,6 +553,7 @@ importar:()=>abrir(()=>`<h2>Importar backup</h2><p class="sm mut">Isto substitui
 impOk:async()=>{let t=$('#bkt').value.trim();const f=$('#bkf').files[0];if(f)t=await f.text();try{const o=JSON.parse(t);if(!o||typeof o!=='object'||!Array.isArray(o.tasks))throw 0;UNDO=JSON.stringify(S);const p=padrao();S=Object.assign(p,o);S.notif=Object.assign(padrao().notif,o.notif||{});S.ru=Object.assign(padrao().ru,o.ru||{});S.fin=Object.assign(padrao().fin,o.fin||{});S.iniciado=true;salvar();fechar();render();toast('Backup importado',true)}catch(e){toast('Esse texto não é um backup válido')}},
 limpar:()=>abrir(()=>`<h2>Apagar tudo?</h2><p>Todas as tarefas, notas, finanças e configurações deste aparelho serão apagadas.</p><div class="acts"><button class="bt sec" data-a="fechar">Cancelar</button><button class="bt dg" data-a="limparOk">Apagar tudo</button></div>`),
 limparOk:()=>{fechar();apagar('Dados apagados',()=>{S=padrao()})},
+nTeste:()=>{S.push.teste=Date.now()+60000;gravar();sync(true).then(()=>toast('Teste agendado: chega em até 5 minutos. Pode fechar o app.'))},
 bkAtivar:()=>{const c=novoCodigo();ui.cod=c;abrir(()=>`<h2>Teu código de recuperação</h2><p>Guarde este código num lugar seguro (print, anotação, mensagem pra você mesmo). Ele é a única forma de abrir teu backup num celular novo.</p>
  <p style="font-size:26px;font-weight:800;letter-spacing:.04em;text-align:center;background:var(--bg);border-radius:14px;padding:14px;margin:12px 0;overflow-wrap:anywhere">${c}</p>
  <button class="bt sec full" data-a="copCod">Copiar código</button><label class="sw2" style="margin-top:8px"><span>Guardei o código num lugar seguro</span><input type="checkbox" id="bkCk"></label>
