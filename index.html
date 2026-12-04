@@ -239,10 +239,13 @@ wal:sv('<path d="M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 7l12-3v3M1
 ext:sv('<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',2)};
 const PAGS=[['inicio','Início',I.home],['ru','RU e cardápio',I.tk],['faculdade','Faculdade',I.cap],['habitos','Hábitos',I.rep],['academia','Academia',I.gym],['rotas','Rotas',I.map],['financas','Finanças',I.wal],['ajustes','Ajustes',I.gear]];
 
-const padrao=()=>({iniciado:false,tasks:[],dias:{},eventos:[],ru:{tickets:0,min:3,id:'RU01',manual:{}},disc:[],habitos:[],treinos:[],rotas:[],fin:{meses:{},fixos:[]},notif:{ativo:false,prazos:true,marcos:[30,14,7,3,1,0],tickets:true,contas:true,habitos:false,agua:false,aguaH:2},avisados:{},ultAgua:0});
+const padrao=()=>({iniciado:false,tasks:[],dias:{},eventos:[],ru:{tickets:0,min:3,id:'RU01',manual:{}},disc:[],habitos:[],treinos:[],rotas:[],fin:{meses:{},fixos:[]},notif:{ativo:false,prazos:true,marcos:[30,14,7,3,1,0],tickets:true,contas:true,marcosC:[10,2,0],habitos:false,agua:false,aguaH:2},avisados:{},ultAgua:0,push:null,pushSub:null,bk:null});
 let S;
 try{const p=padrao(),l=JSON.parse(localStorage.getItem(K)||'{}');S=Object.assign(p,l);S.notif=Object.assign(padrao().notif,l.notif||{});S.ru=Object.assign(padrao().ru,l.ru||{});S.fin=Object.assign(padrao().fin,l.fin||{})}catch(e){S=padrao()}
-const salvar=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const gravar=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const salvar=()=>{gravar();agSync();agBk()};
+const API='https://organiza.pablocasagrandeph.workers.dev',VERSAO='0.2';
+const MARCOSC=[[10,'10 dias'],[5,'5 dias'],[2,'2 dias'],[1,'1 dia'],[0,'No dia']];
 const ui={view:'inicio',cal:new Date(hoje().getFullYear(),hoje().getMonth(),1),aba:'d',fac:'disc',fin:hojeK().slice(0,7),ruDia:null,diaK:null,tr:null,aberta:{}};
 let CARD=null;
 
@@ -265,7 +268,7 @@ function form(tit,cs,ok,btn='Salvar'){FORM_OK=ok;abrir(()=>`<form id="fm"><h2>${
 const chk=(on,a,attrs)=>`<button class="ck${on?' on':''}" data-a="${a}" ${attrs} aria-label="${on?'Desmarcar':'Marcar como feito'}"><i>${on?I.ok:''}</i></button>`;
 const vazio=t=>`<p class="vz">${t}</p>`;
 
-function boasVindas(){return `<section class="card welcome"><h2>Bem-vindo ao Organiza</h2><p>Tudo fica salvo só neste aparelho. Quer começar do zero ou ver o app com alguns exemplos?</p><div class="add"><button class="bt" data-a="ini" data-m="ex">Ver com exemplos</button><button class="bt sec" data-a="ini" data-m="vz">Começar vazio</button></div></section>`}
+function boasVindas(){return `<section class="card welcome"><h2>Bem-vindo ao Organiza</h2><p>Tudo fica salvo só neste aparelho. Quer começar do zero ou ver o app com alguns exemplos?</p><div class="add"><button class="bt" data-a="ini" data-m="ex">Ver com exemplos</button><button class="bt sec" data-a="ini" data-m="vz">Começar vazio</button></div><button class="bt sec full" data-a="bkRestAbrir">Já usei antes: restaurar backup</button></section>`}
 
 function quando(d){return d===0?'Hoje':d===1?'Amanhã':d<0?`Há ${-d} dia${d<-1?'s':''}`:`Em ${d} dias`}
 function prazos(){const l=S.eventos.filter(e=>diasAte(e.data)>=0).sort((a,b)=>a.data.localeCompare(b.data)).slice(0,6);
@@ -391,19 +394,24 @@ function financas(){const ym=ui.fin,M=mesD(ym),P=S.fin.meses[ymPrev(ym)]||{ent:[
 function ajustes(){const n=S.notif,perm=('Notification' in window)?Notification.permission:'indisponível';
  const sw=(k,t,d)=>`<label class="sw2"><span><b>${t}</b>${d?`<br><small class="mut">${d}</small>`:''}</span><input type="checkbox" data-c="nf" data-k="${k}"${n[k]?' checked':''}></label>`;
  return `<section class="card"><h2>Notificações</h2><p class="sm mut">${perm==='granted'?'Permissão concedida neste aparelho.':perm==='denied'?'Bloqueadas no navegador. Libere nas configurações do site.':perm==='indisponível'?'Este navegador não suporta notificações; os avisos aparecem dentro do app.':'Ative para receber avisos no celular.'}</p>
- ${sw('ativo','Notificações do sistema','Sem isso, os avisos aparecem só dentro do app.')}
+ ${sw('ativo','Notificações no celular',pushOn()?'Ativas, mesmo com o app fechado.':n.ativo?'Ativas só com o app aberto. Instale o app pela tela inicial para receber com ele fechado.':'Sem isso, os avisos aparecem só dentro do app.')}
  ${sw('prazos','Provas e entregas','Avisa antes de cada prazo.')}
  ${n.prazos?`<div class="chips">${MARCOS.map(([d,l])=>`<label><input type="checkbox" data-c="marco" data-d="${d}"${n.marcos.includes(d)?' checked':''}>${l}</label>`).join('')}</div>`:''}
  ${sw('tickets','Poucos tickets do RU')}
- ${sw('contas','Contas a vencer','2 dias antes e no dia.')}
+ ${sw('contas','Contas a vencer','Avisa antes do vencimento, se ainda não estiver paga.')}
+ ${n.contas?`<div class="chips">${MARCOSC.map(([d,l])=>`<label><input type="checkbox" data-c="marcoC" data-d="${d}"${n.marcosC.includes(d)?' checked':''}>${l}</label>`).join('')}</div>`:''}
  ${sw('habitos','Hábitos pendentes','Às 20h, se faltar algum.')}
  ${sw('agua','Beber água','Lembrete durante o dia.')}
  ${n.agua?`<label class="fld" style="margin-top:8px"><span>A cada</span><select data-c="aguaH">${[1,2,3,4].map(h=>`<option value="${h}"${n.aguaH==h?' selected':''}>${h} hora${h>1?'s':''}</option>`).join('')}</select></label>`:''}
- <p class="sm mut">Os avisos são conferidos sempre que o app é aberto. Avisos com o app totalmente fechado precisam de um servidor de push e ficam para uma próxima versão.</p></section>
- <section class="card"><h2>Backup</h2><p class="sm mut">Seus dados ficam só neste aparelho. Exporte de vez em quando para não perder nada se limpar o navegador.</p>
- <div class="add"><button class="bt sec" data-a="exportar">Exportar</button><button class="bt sec" data-a="importar">Importar</button></div></section>
+ <p class="sm mut">Prazos e contas avisam às 9h; hábitos às 20h.</p></section>
+ <section class="card"><h2>Backup</h2>
+ ${S.bk?`<p class="sm"><b>Backup automático ativo.</b> ${S.bk.quando?'Último: '+new Date(S.bk.quando).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})+'.':'Ainda não enviado.'}</p><p class="sm mut">Criptografado com o teu código: só quem tem o código consegue abrir. Feito uma vez por dia, se algo mudou, e quando o app atualiza.</p>
+ <div class="add" style="flex-wrap:wrap"><button class="bt sec" data-a="bkAgora">Fazer agora</button><button class="bt sec" data-a="bkVer">Ver meu código</button><button class="bt dg" data-a="bkOff">Desativar</button></div>`
+ :`<p class="sm mut">Guarda uma cópia criptografada dos teus dados, pra recuperar se trocar de celular ou apagar o app.</p><button class="bt full" data-a="bkAtivar">Ativar backup automático</button>`}
+ <button class="bt sec full" data-a="bkRestAbrir">Restaurar de um backup</button>
+ <details style="margin-top:8px"><summary>Backup manual (arquivo)</summary><div class="add"><button class="bt sec" data-a="exportar">Exportar</button><button class="bt sec" data-a="importar">Importar</button></div></details></section>
  <section class="card"><h2>Zona de perigo</h2><button class="bt dg full" data-a="limpar">Apagar todos os dados</button></section>
- <p class="sm mut" style="text-align:center;margin-top:20px">Organiza · versão 0.1</p>`}
+ <p class="sm mut" style="text-align:center;margin-top:20px">Organiza · versão ${VERSAO}</p>`}
 
 const V={inicio,ru,faculdade,habitos:habitosV,academia,rotas:rotasV,financas,ajustes};
 function render(){if(!V[ui.view])ui.view='inicio';$('#tit').textContent=PAGS.find(p=>p[0]===ui.view)[1];
@@ -426,13 +434,59 @@ function seed(){const t=hojeK(),d=n=>ymd(addD(hoje(),n)),ym=t.slice(0,7);
  S.fin.meses[ym]={ent:[{id:uid(),desc:'Bolsa',valor:700}],gas:[{id:uid(),desc:'Mercado',valor:142.3,cat:'Alimentação',data:t},{id:uid(),desc:'Recarga do cartão TRI',valor:50,cat:'Transporte',data:t}],pagos:{[fx[1].id]:29.9,[fx[2].id]:99.9}};
  S.ru.tickets=4}
 
-function avisar(t,b){toast(t+(b?': '+b:''));if(!S.notif.ativo)return;try{if(Notification.permission!=='granted')return;const o={body:b||'',icon:'icon-192.png'};
+function avisar(t,b){toast(t+(b?': '+b:''));if(!S.notif.ativo||pushOn())return;try{if(Notification.permission!=='granted')return;const o={body:b||'',icon:'icon-192.png'};
  (navigator.serviceWorker?navigator.serviceWorker.getRegistration():Promise.resolve(null)).then(r=>r?r.showNotification(t,o):new Notification(t,o)).catch(()=>{try{new Notification(t,o)}catch(e){}})}catch(e){}}
+const tituloPrazo=d=>d===0?'É hoje':d===1?'É amanhã':d===30?'Falta 1 mês':d===14?'Faltam 2 semanas':d===7?'Falta 1 semana':`Faltam ${d} dias`;
+const tituloConta=(f,d)=>d===0?`${f.nome} vence hoje`:`${f.nome} vence em ${d} dia${d>1?'s':''}`;
+const pushOn=()=>!!(S.notif.ativo&&S.push&&S.pushSub);
+const podePush=()=>'serviceWorker' in navigator&&'PushManager' in window&&location.protocol==='https:'&&!/claude|anthropic/.test(location.hostname);
+const fnv=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
+const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
+const u8=b=>{const s=atob(b.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((b.length+3)%4));return Uint8Array.from(s,c=>c.charCodeAt(0))};
+function lembretes(){const n=S.notif,L=[],h0=addD(hoje(),0),at=(d,hh)=>new Date(d.getFullYear(),d.getMonth(),d.getDate(),hh).getTime(),hk=hojeK();
+ if(n.prazos)for(const e of S.eventos)for(const m of n.marcos){const d=addD(pd(e.data),-m);if(d>=h0)L.push({k:`p:${e.id}:${m}`,t:at(d,9),ti:tituloPrazo(m),b:e.t})}
+ if(n.contas)for(const ym of [hk.slice(0,7),ymAdd(hk.slice(0,7),1)]){const M=S.fin.meses[ym],v=pd(ym+'-01'),ult=new Date(v.getFullYear(),v.getMonth()+1,0).getDate();
+  for(const f of S.fin.fixos){if(M&&M.pagos[f.id]!=null)continue;const venc=new Date(v.getFullYear(),v.getMonth(),Math.min(f.dia||1,ult));for(const m of n.marcosC){const d=addD(venc,-m);if(d>=h0)L.push({k:`c:${f.id}:${ym}:${m}`,t:at(d,9),ti:tituloConta(f,m),b:brl(f.valor)})}}}
+ if(n.tickets&&S.ru.tickets<=S.ru.min){const d=Date.now()<at(h0,12)?h0:addD(h0,1);L.push({k:'t:'+ymd(d),t:at(d,12),ti:'Poucos tickets do RU',b:`Restam ${S.ru.tickets}.`})}
+ if(n.habitos&&S.habitos.length)for(let i=0;i<7;i++){const d=addD(h0,i),f=i?S.habitos:S.habitos.filter(h=>!h.feitos[hk]);if(f.length)L.push({k:'h:'+ymd(d),t:at(d,20),ti:'Hábitos de hoje',b:i?'Não esqueça de marcar teus hábitos.':'Faltam: '+f.map(h=>h.nome).join(', ')})}
+ if(n.agua)for(let i=0;i<7;i++){const d=addD(h0,i);for(let hh=8;hh<22;hh+=n.aguaH)L.push({k:`a:${ymd(d)}:${hh}`,t:at(d,hh),ti:'Hora de beber água',b:'Um copo agora.'})}
+ return L.sort((a,b)=>a.t-b.t).slice(0,700)}
+let TS=null,TB=null,BKC=null;
+function agSync(){clearTimeout(TS);TS=setTimeout(()=>sync(),3000)}
+function agBk(){clearTimeout(TB);TB=setTimeout(()=>fazerBackup(),30000)}
+async function sync(force){if(!pushOn())return;const body=JSON.stringify({id:S.push.id,sub:S.pushSub,lem:lembretes()}),h=fnv(body);if(!force&&h===S.push.h)return;
+ try{const r=await fetch(API+'/sync',{method:'POST',headers:{'content-type':'application/json'},body});if(r.ok){S.push.h=h;gravar()}}catch(e){}}
+async function ativarPush(){const reg=await navigator.serviceWorker.ready,{pub}=await(await fetch(API+'/vapid')).json();let sub=await reg.pushManager.getSubscription();
+ if(sub&&S.push&&S.push.pub!==pub){try{await sub.unsubscribe()}catch(e){}sub=null}
+ if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(pub)});
+ S.push=Object.assign(S.push||{id:rid()},{pub});S.pushSub=sub.toJSON();
+ const c=await caches.open('organiza-cfg');await c.put('cfg',new Response(JSON.stringify({api:API,id:S.push.id})));gravar();await sync(true)}
+async function desativarPush(){if(!S.push)return;try{await fetch(API+'/u/'+S.push.id,{method:'DELETE'})}catch(e){}
+ try{const reg=await navigator.serviceWorker.getRegistration(),sub=reg&&await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe()}catch(e){}S.push=null;S.pushSub=null}
+async function ligarNotif(){if(!('Notification' in window))throw new Error('Este navegador não suporta notificações');if(await Notification.requestPermission()!=='granted')throw new Error('Permissão não concedida');
+ if(podePush())await ativarPush();return podePush()}
+const ALF='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const novoCodigo=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>ALF[b%ALF.length]).join('').match(/.{4}/g).join('-');
+const normCod=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+async function chaves(cod){const c=normCod(cod);if(BKC&&BKC.c===c)return BKC;const te=new TextEncoder();
+ const bid=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode('organiza-id:'+c))),b=>b.toString(16).padStart(2,'0')).join('').slice(0,40);
+ const base=await crypto.subtle.importKey('raw',te.encode(c),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:te.encode('organiza-backup-v1'),iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ return BKC={c,bid,key}}
+async function fazerBackup(force){if(!S.bk||!S.bk.cod)return false;const dados=JSON.stringify(Object.assign({},S,{bk:undefined,push:undefined,pushSub:undefined})),h=fnv(dados),hk=hojeK();
+ if(!force&&S.bk.ver===VERSAO&&(S.bk.dia===hk||S.bk.h===h))return true;
+ try{const {bid,key}=await chaves(S.bk.cod),iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(dados)));
+  const blob=new Uint8Array(12+ct.length);blob.set(iv);blob.set(ct,12);const r=await fetch(API+'/b/'+bid,{method:'PUT',body:blob});if(!r.ok)return false;
+  Object.assign(S.bk,{dia:hk,h,ver:VERSAO,quando:Date.now()});gravar();if(ui.view==='ajustes')render();return true}catch(e){return false}}
+async function restaurar(cod){const {bid,key}=await chaves(cod),r=await fetch(API+'/b/'+bid);if(r.status===404)throw new Error('Não achei backup com esse código');if(!r.ok)throw new Error('Servidor indisponível, tente de novo');
+ const buf=new Uint8Array(await r.arrayBuffer());let pt;try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12))}catch(e){throw new Error('Código não confere com o backup')}
+ const o=JSON.parse(new TextDecoder().decode(pt));UNDO=JSON.stringify(S);S=Object.assign(padrao(),o);S.notif=Object.assign(padrao().notif,o.notif||{});S.ru=Object.assign(padrao().ru,o.ru||{});S.fin=Object.assign(padrao().fin,o.fin||{});
+ S.notif.ativo=false;S.push=null;S.pushSub=null;S.iniciado=true;S.bk={cod:normCod(cod).match(/.{1,4}/g).join('-'),dia:hojeK(),ver:VERSAO,quando:Date.now()};gravar()}
 function verificar(){if(!S.iniciado)return;const n=S.notif,hk=hojeK(),ym=hk.slice(0,7);let mud=false;const q=[];
  const uma=(k,t,b)=>{if(S.avisados[k])return;S.avisados[k]=1;mud=true;q.push([t,b])};
- if(n.prazos)for(const e of S.eventos){const d=diasAte(e.data);if(n.marcos.includes(d))uma(`p:${e.id}:${d}`,d===0?'É hoje':d===1?'É amanhã':`Falta${d>1?'m':''} ${(MARCOS.find(m=>m[0]===d)||[0,d+' dias'])[1]}`,e.t)}
+ if(n.prazos)for(const e of S.eventos){const d=diasAte(e.data);if(n.marcos.includes(d))uma(`p:${e.id}:${d}`,tituloPrazo(d),e.t)}
  if(n.tickets&&S.ru.tickets<=S.ru.min)uma('t:'+hk,'Poucos tickets do RU',`Restam ${S.ru.tickets}.`);
- if(n.contas){const M=S.fin.meses[ym];for(const f of S.fin.fixos){if(M&&M.pagos[f.id]!=null)continue;const ult=new Date(+ym.slice(0,4),+ym.slice(5),0).getDate(),d=diasAte(`${ym}-${pad(Math.min(f.dia||1,ult))}`);if(d===2||d===0)uma(`c:${f.id}:${ym}:${d}`,`${f.nome} vence ${d?'em 2 dias':'hoje'}`,brl(f.valor))}}
+ if(n.contas){const M=S.fin.meses[ym];for(const f of S.fin.fixos){if(M&&M.pagos[f.id]!=null)continue;const ult=new Date(+ym.slice(0,4),+ym.slice(5),0).getDate(),d=diasAte(`${ym}-${pad(Math.min(f.dia||1,ult))}`);if(n.marcosC.includes(d))uma(`c:${f.id}:${ym}:${d}`,tituloConta(f,d),brl(f.valor))}}
  if(n.habitos&&hoje().getHours()>=20){const f=S.habitos.filter(h=>!h.feitos[hk]);if(f.length)uma('h:'+hk,'Hábitos de hoje','Faltam: '+f.map(h=>h.nome).join(', '))}
  if(n.agua){const h=hoje().getHours();if(h>=8&&h<22&&Date.now()-S.ultAgua>=n.aguaH*36e5){S.ultAgua=Date.now();mud=true;q.push(['Hora de beber água',''])}}
  if(mud)salvar();q.forEach(([t,b],i)=>setTimeout(()=>avisar(t,b),i*5000))}
@@ -496,7 +550,20 @@ baixar:()=>{if(window.top!==window)return toast('Na prévia não dá para baixar
 importar:()=>abrir(()=>`<h2>Importar backup</h2><p class="sm mut">Isto substitui todos os dados deste aparelho.</p><label class="fld"><span>Arquivo .json</span><input type="file" id="bkf" accept=".json,application/json"></label><label class="fld"><span>Ou cole o texto</span><textarea id="bkt" rows="6"></textarea></label><div class="acts"><button class="bt sec" data-a="fechar">Cancelar</button><button class="bt" data-a="impOk">Importar</button></div>`),
 impOk:async()=>{let t=$('#bkt').value.trim();const f=$('#bkf').files[0];if(f)t=await f.text();try{const o=JSON.parse(t);if(!o||typeof o!=='object'||!Array.isArray(o.tasks))throw 0;UNDO=JSON.stringify(S);const p=padrao();S=Object.assign(p,o);S.notif=Object.assign(padrao().notif,o.notif||{});S.ru=Object.assign(padrao().ru,o.ru||{});S.fin=Object.assign(padrao().fin,o.fin||{});S.iniciado=true;salvar();fechar();render();toast('Backup importado',true)}catch(e){toast('Esse texto não é um backup válido')}},
 limpar:()=>abrir(()=>`<h2>Apagar tudo?</h2><p>Todas as tarefas, notas, finanças e configurações deste aparelho serão apagadas.</p><div class="acts"><button class="bt sec" data-a="fechar">Cancelar</button><button class="bt dg" data-a="limparOk">Apagar tudo</button></div>`),
-limparOk:()=>{fechar();apagar('Dados apagados',()=>{S=padrao()})}
+limparOk:()=>{fechar();apagar('Dados apagados',()=>{S=padrao()})},
+bkAtivar:()=>{const c=novoCodigo();ui.cod=c;abrir(()=>`<h2>Teu código de recuperação</h2><p>Guarde este código num lugar seguro (print, anotação, mensagem pra você mesmo). Ele é a única forma de abrir teu backup num celular novo.</p>
+ <p style="font-size:26px;font-weight:800;letter-spacing:.04em;text-align:center;background:var(--bg);border-radius:14px;padding:14px;margin:12px 0;overflow-wrap:anywhere">${c}</p>
+ <button class="bt sec full" data-a="copCod">Copiar código</button><label class="sw2" style="margin-top:8px"><span>Guardei o código num lugar seguro</span><input type="checkbox" id="bkCk"></label>
+ <div class="acts"><button class="bt sec" data-a="fechar">Cancelar</button><button class="bt" data-a="bkOk">Ativar backup</button></div>`)},
+copCod:()=>{const c=ui.cod||S.bk?.cod||'';(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>toast('Código copiado')).catch(()=>toast('Não deu pra copiar; anote o código'))},
+bkOk:()=>{if(!$('#bkCk').checked)return toast('Marque que guardou o código');S.bk={cod:ui.cod};gravar();fechar();render();toast('Fazendo o primeiro backup...');fazerBackup(true).then(ok=>toast(ok?'Backup feito':'Não consegui enviar agora; tento de novo depois'))},
+bkAgora:()=>{toast('Enviando backup...');fazerBackup(true).then(ok=>toast(ok?'Backup feito':'Não consegui enviar agora'))},
+bkVer:()=>{ui.cod=S.bk.cod;abrir(()=>`<h2>Teu código</h2><p style="font-size:26px;font-weight:800;text-align:center;background:var(--bg);border-radius:14px;padding:14px;overflow-wrap:anywhere">${esc(S.bk.cod)}</p><div class="acts"><button class="bt sec" data-a="copCod">Copiar</button><button class="bt" data-a="fechar">Pronto</button></div>`)},
+bkOff:()=>abrir(()=>`<h2>Desativar backup?</h2><p>Os backups automáticos param neste celular. O último backup continua guardado e pode ser restaurado com o código.</p><div class="acts"><button class="bt sec" data-a="fechar">Cancelar</button><button class="bt dg" data-a="bkOffOk">Desativar</button></div>`),
+bkOffOk:()=>{S.bk=null;gravar();fechar();render()},
+bkRestAbrir:()=>abrir(()=>`<h2>Restaurar backup</h2><p class="sm mut">Digite o código de recuperação. Isto substitui os dados deste aparelho.</p><label class="fld"><span>Código</span><input id="bkIn" placeholder="XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off"></label><div class="acts"><button class="bt sec" data-a="fechar">Cancelar</button><button class="bt" data-a="bkRest">Restaurar</button></div>`),
+bkRest:async()=>{const c=$('#bkIn').value;if(normCod(c).length!==16)return toast('O código tem 16 letras e números');toast('Restaurando...');
+ try{await restaurar(c);fechar();render();toast('Dados restaurados! Reative as notificações em Ajustes.')}catch(e){toast(e.message||'Não consegui restaurar')}}
 };
 
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const f=A[el.dataset.a];if(!f)return;if(el.tagName!=='A')e.preventDefault();f(el.dataset,el,e)});
@@ -511,9 +578,11 @@ document.addEventListener('change',e=>{const t=e.target,c=t.dataset?.c;if(!c)ret
  if(c==='avNota')setTimeout(()=>{const a=document.activeElement,id=a?.dataset?.id,cc=a?.dataset?.c;render();if(id&&cc){const n=document.querySelector(`[data-c="${cc}"][data-id="${id}"]`);n&&n.focus()}},0);
  if(c==='ruId'){S.ru.id=t.value;salvar();render()}
  if(c==='nf'){const k=t.dataset.k;S.notif[k]=t.checked;
-  if(k==='ativo'&&t.checked){if(!('Notification' in window)){S.notif.ativo=false;toast('Este navegador não suporta notificações')}else{try{Notification.requestPermission().then(p=>{if(p!=='granted'){S.notif.ativo=false;toast('Permissão não concedida')}else toast('Notificações ativadas');salvar();render()}).catch(()=>{S.notif.ativo=false;salvar();render()})}catch(err){S.notif.ativo=false}}}
+  if(k==='ativo'){if(t.checked){ligarNotif().then(f=>toast(f?'Notificações ativadas, mesmo com o app fechado':'Notificações ativadas com o app aberto')).catch(err=>{S.notif.ativo=false;toast(err.message||'Não consegui ativar')}).finally(()=>{salvar();render()});return}
+   desativarPush().finally(()=>{salvar();render()});return}
   if(k==='agua'&&t.checked)S.ultAgua=Date.now();salvar();render()}
  if(c==='marco'){const d=+t.dataset.d;S.notif.marcos=t.checked?[...new Set([...S.notif.marcos,d])]:S.notif.marcos.filter(x=>x!==d);salvar()}
+ if(c==='marcoC'){const d=+t.dataset.d;S.notif.marcosC=t.checked?[...new Set([...S.notif.marcosC,d])]:S.notif.marcosC.filter(x=>x!==d);salvar()}
  if(c==='aguaH'){S.notif.aguaH=+t.value;salvar()}});
 
 function rota(){const h=location.hash.slice(1);if(V[h]&&h!==ui.view){ui.view=h;render()}}
@@ -523,6 +592,8 @@ render();
 (async()=>{try{const r=await fetch('cardapio.json',{cache:'no-cache'});if(r.ok){const j=await r.json();if(j&&Array.isArray(j.rus)&&j.rus.length){CARD=j;CARD.origem='site'}}}catch(e){}
  if(!CARD&&CARDAPIO_FALLBACK){CARD=CARDAPIO_FALLBACK;CARD.origem='exemplo'}if(CARD&&!CARD.rus.some(r=>r.id===S.ru.id))S.ru.id=CARD.rus[0].id;if(ui.view==='ru')render()})();
 verificar();setInterval(verificar,60000);
+if(S.notif.ativo&&S.push&&podePush())ativarPush().catch(()=>{});
+setTimeout(()=>fazerBackup(),5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){verificar();render()}});
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|anthropic/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
