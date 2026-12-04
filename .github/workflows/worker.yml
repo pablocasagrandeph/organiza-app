@@ -1,0 +1,18 @@
+name: Publicar Worker no Cloudflare
+
+on:
+  push:
+    paths:
+      - worker/**
+      - wrangler.toml
+  workflow_dispatch:
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 44e331df6dfd15653f2f1453e3b383bb
