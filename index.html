@@ -76,7 +76,6 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 .tl small{color:var(--mut);font-size:13px;display:flex;gap:4px;align-items:center;flex-wrap:wrap}.tl small svg{width:13px;height:13px}
 .row.dn .tl>span{text-decoration:line-through;color:var(--mut)}
 .subs{margin:-2px 0 6px 40px}.subs .row{padding:0;border:0}.subs .ck{width:36px;height:36px}.subs .ck i{width:20px;height:20px;border-radius:6px}.subs .tx{font-size:15px;padding:4px 0}
-.fcc{border:1px solid var(--line);border-radius:16px;padding:22px 16px;font-size:18px;text-align:center;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}.fcc.v{background:color-mix(in srgb,var(--ok) 10%,var(--bg));font-size:16px}
 .row .tx{flex:1;padding:8px 0;overflow-wrap:anywhere}
 .row.dn .tx{text-decoration:line-through;color:var(--mut)}
 .row.pn{background:color-mix(in srgb,var(--pri) 7%,transparent);border-radius:12px;padding-inline:4px;border-bottom-color:transparent;margin-bottom:4px}
@@ -300,13 +299,13 @@ wal:sv('<path d="M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 7l12-3v3M1
 ext:sv('<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',2),flask:sv('<path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 006.2 21h11.6a2 2 0 001.7-2.5L14 9V3M7 15h10"/>',2),chart:sv('<path d="M4 19h16M6 15l4-4 3 3 6-7"/>',2)};
 const PAGS=[['inicio','Início',I.home],['ru','RU e cardápio',I.tk],['faculdade','Faculdade',I.cap],['ic','IC',I.flask],['habitos','Hábitos',I.rep],['academia','Academia',I.gym],['rotas','Rotas',I.map],['financas','Finanças',I.wal],['ajustes','Ajustes',I.gear]];
 
-const padrao=()=>({iniciado:false,tasks:[],dias:{},eventos:[],ru:{tickets:0,min:3,id:'RU06',num:''},disc:[],habitos:[],treinos:[],treinoLog:[],peso:[],sessao:null,descanso:90,aquec:true,ativ:[],plano:null,gen:null,ic:{tar:[],ses:[],run:null,rel:{},rels:[]},rotas:[],fin:{meses:{},fixos:[],entFixas:[]},notif:{ativo:false,prazos:true,marcos:[30,14,7,3,1,0],tickets:true,contas:true,marcosC:[10,2,0],habitos:false,agua:false,aguaH:2,revisoes:true,esqProva:true,tarefas:true},revFeitas:{},fc:{decks:[]},avisados:{},ultAgua:0,push:null,pushSub:null,bk:null});
+const padrao=()=>({iniciado:false,tasks:[],dias:{},eventos:[],ru:{tickets:0,min:3,id:'RU06',num:''},disc:[],habitos:[],treinos:[],treinoLog:[],peso:[],sessao:null,descanso:90,aquec:true,ativ:[],plano:null,gen:null,ic:{tar:[],ses:[],run:null,rel:{},rels:[]},rotas:[],fin:{meses:{},fixos:[],entFixas:[]},notif:{ativo:false,prazos:true,marcos:[30,14,7,3,1,0],tickets:true,contas:true,marcosC:[10,2,0],habitos:false,agua:false,aguaH:2,revisoes:true,esqProva:true,tarefas:true},revFeitas:{},avisados:{},ultAgua:0,push:null,pushSub:null,bk:null});
 let S;
-try{const p=padrao(),l=JSON.parse(localStorage.getItem(K)||'{}');S=Object.assign(p,l);S.notif=Object.assign(padrao().notif,l.notif||{});S.ru=Object.assign(padrao().ru,l.ru||{});S.fin=Object.assign(padrao().fin,l.fin||{});S.ic=Object.assign(padrao().ic,l.ic||{});if(!S.ru.escolhido)S.ru.id='RU06';
+try{const p=padrao(),l=JSON.parse(localStorage.getItem(K)||'{}');S=Object.assign(p,l);S.notif=Object.assign(padrao().notif,l.notif||{});S.ru=Object.assign(padrao().ru,l.ru||{});S.fin=Object.assign(padrao().fin,l.fin||{});S.ic=Object.assign(padrao().ic,l.ic||{});delete S.fc;if(!S.ru.escolhido)S.ru.id='RU06';
  if(!S.ic.relMig){Object.entries(S.ic.rel||{}).forEach(([k,r])=>{if(r&&(r.texto||r.link))S.ic.rels.push({id:uid(),de:k,ate:ymd(addD(pd(k),6)),titulo:'Relatório semanal',texto:r.texto||'',link:r.link||''})});S.ic.relMig=1}}catch(e){S=padrao()}
 const gravar=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const salvar=()=>{gravar();agSync();agBk()};
-const API='https://organiza.pablocasagrandeph.workers.dev',VERSAO='0.7.1';
+const API='https://organiza.pablocasagrandeph.workers.dev',VERSAO='0.7.2';
 const MARCOSC=[[10,'10 dias'],[5,'5 dias'],[2,'2 dias'],[1,'1 dia'],[0,'No dia']];
 const ui={view:'inicio',cal:new Date(hoje().getFullYear(),hoje().getMonth(),1),aba:'d',fac:'disc',fin:hojeK().slice(0,7),ruDia:null,diaK:null,tr:null,aberta:{},exN:null,relK:null,trocaI:0,trocaQ:''};
 let CARD=null;
@@ -457,56 +456,8 @@ function grade(){const ds=[1,2,3,4,5],all=S.disc.flatMap(d=>(d.hor||[]).map(h=>(
  const lo=Math.floor(Math.min(...all.map(x=>minu(x.h.ini)))/60)*60,hi=Math.ceil(Math.max(...all.map(x=>minu(x.h.fim)))/60)*60,PX=0.9,H=(hi-lo)*PX,hj=hoje().getDay();
  let hs='';for(let t=lo;t<=hi;t+=60)hs+=`<span class="hh" style="top:${(t-lo)*PX+24}px">${t/60}h</span>`;
  return `<section class="card"><h2 style="margin-bottom:10px">Grade horária</h2><div class="gr" style="--n:${ds.length}"><div style="position:relative;height:${H+24}px">${hs}</div>${ds.map(dw=>`<div class="col"><div class="hd2"${dw===hj?' style="color:var(--pri)"':''}>${DIAS[dw]}</div><div style="position:relative;height:${H}px;${dw===hj?'background:color-mix(in srgb,var(--pri) 7%,transparent)':''}">${all.filter(x=>+x.h.d===dw).map(({d,h})=>`<div class="bl" style="--c:${esc(d.cor||CORES[2])};top:${(minu(h.ini)-lo)*PX}px;height:${Math.max(18,(minu(h.fim)-minu(h.ini))*PX)}px"><b>${esc(d.nome)}</b>${esc(h.ini)}–${esc(h.fim)}</div>`).join('')}</div></div>`).join('')}</div></section>`}
-function faculdade(){return `<div class="card" style="padding:4px"><div class="tabs" style="margin:0">${[['disc','Faltas e notas'],['grade','Grade'],['prz','Provas'],['fc','Flashcards']].map(([p,n])=>`<button class="${ui.fac===p?'at':''}" data-a="fac" data-p="${p}">${n}</button>`).join('')}</div></div>`+
- (ui.fac==='disc'?disciplinas()+`<button class="bt full" data-a="dNova" style="margin-top:14px">${I.plus} Disciplina</button><p class="sm mut">Regra da UFRGS: frequência mínima de 75%. O limite é 25% dos encontros do semestre, calculado pelos créditos (créditos × 15 ÷ 2; ex.: 6 créditos → 45 encontros → 11 faltas).</p>`:ui.fac==='grade'?grade():ui.fac==='fc'?flashcards():listaPrazos())}
-const FCI=[1,2,4,7,15,30];
-const fcHoje=d=>d.cards.filter(c=>!c.prox||c.prox<=hojeK());
-function flashcards(){const D=S.fc.decks;
- return `<section class="card"><h2>Flashcards</h2><p class="sm mut">Cole teu material (resumo, anotações, slides em PDF) e o app cria os cartões. Ao estudar, o que você erra volta logo; o que acerta aparece cada vez mais espaçado.</p><button class="bt full" data-a="fcGerar">${I.plus} Gerar flashcards</button></section>
- ${D.map(d=>{const ds=S.disc.find(x=>x.id===d.disc),h=fcHoje(d).length;return `<section class="card" style="border-left:4px solid ${esc(ds&&ds.cor||CORES[2])}"><div class="hd"><h2>${esc(d.nome)}</h2><span class="tag">${d.cards.length} cartões</span></div><p class="sm mut" style="margin:0 0 8px">${h?`${h} pra revisar hoje`:'Nada pra revisar hoje'}${ds?' · '+esc(ds.nome):''}</p>
- <div class="add" style="margin:0"><button class="bt" data-a="fcEst" data-id="${d.id}"${h?'':' disabled style="opacity:.5"'}>Estudar</button><button class="bt sec" data-a="fcAbrir" data-id="${d.id}">Cartões</button></div></section>`}).join('')||`<section class="card">${vazio('Nenhum baralho ainda.')}</section>`}`}
-function modalFcGerar(){const d=S.fc.decks.find(x=>x.id===ui.fcDeck);
- return `<h2>Gerar flashcards</h2>${d?`<p class="sm mut" style="margin-top:-6px">No baralho <b>${esc(d.nome)}</b></p>`:`
- <label class="fld"><span>Baralho</span><select id="fcDeck"><option value="">Novo baralho</option>${S.fc.decks.map(x=>`<option value="${x.id}">${esc(x.nome)}</option>`).join('')}</select></label>
- <div id="fcNovo"><label class="fld"><span>Nome do baralho</span><input id="fcNome" placeholder="Ex.: Física I – Cinemática"></label>
- <label class="fld"><span>Disciplina (opcional)</span><select id="fcDisc"><option value="">—</option>${S.disc.map(x=>`<option value="${x.id}">${esc(x.nome)}</option>`).join('')}</select></label></div>`}
- <label class="fld"><span>Material de estudo</span><textarea id="fcTx" rows="7" placeholder="Cole aqui o resumo, as anotações ou o texto dos slides"></textarea></label>
- <label class="fld"><span>Ou anexe um arquivo</span><input type="file" id="fcArq" accept=".pdf,.txt,.md,application/pdf,text/plain"><small>PDF (slides, apostilas, livros) ou TXT. PDF escaneado também funciona, só demora mais.</small></label>
- <div class="fld"><span>Páginas do PDF (opcional)</span><div class="add" style="margin:0"><input id="fcDe" inputmode="numeric" placeholder="de" aria-label="Da página"><input id="fcAte" inputmode="numeric" placeholder="até" aria-label="Até a página"></div><small>Pra livro, coloque as páginas do capítulo (número da página no leitor de PDF). Até 40 páginas, ou 15 se for escaneado.</small></div>
- <label class="fld"><span>Quantos cartões</span><select id="fcN">${[10,15,20,30].map(n=>`<option${n===15?' selected':''}>${n}</option>`).join('')}</select></label>
- <p id="fcSt" class="sm" aria-live="polite"></p>
- <div class="acts"><button class="bt sec" data-a="fechar">Cancelar</button><button class="bt" id="fcGo" data-a="fcGo">Gerar</button></div>`}
-const ERRU=m=>Object.assign(new Error(m),{u:1});
-async function lerPdf(f,de,ate,st){const pdfjs=await import('./lib/pdf.min.js');pdfjs.GlobalWorkerOptions.workerSrc=new URL('lib/pdf.worker.min.js',location.href).href;
- const doc=await pdfjs.getDocument({data:await f.arrayBuffer()}).promise,N=doc.numPages;
- if(!de&&N>40)throw ERRU(`Esse PDF tem ${N} páginas. Coloque em “Páginas” o intervalo do capítulo que quer estudar (até 40 páginas).`);
- de=Math.min(N,Math.max(1,de||1));ate=Math.min(N,ate||N);if(ate<de)throw ERRU('O intervalo de páginas não bate: o “até” tem que ser maior que o “de”.');if(ate-de>=40)ate=de+39;
- let t='';for(let i=de;i<=ate&&t.length<45000;i++){st(`Lendo página ${i}…`);const c=await (await doc.getPage(i)).getTextContent();t+=c.items.map(x=>x.str).join(' ')+'\n'}
- if((t.match(/[A-Za-zÀ-ú]/g)||[]).length>=50*(ate-de+1))return t;
- if(ate-de>=15)ate=de+14;
- if(!window.Tesseract)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='lib/ocr/tesseract.min.js';sc.onload=ok;sc.onerror=()=>no(ERRU('Não consegui carregar o leitor de imagens. Confira a internet.'));document.head.appendChild(sc)});
- st('Esse PDF é escaneado (imagem). Preparando o reconhecimento de texto…');const base=new URL('lib/ocr/',location.href).href;
- const w=await Tesseract.createWorker('por',1,{workerPath:base+'worker.min.js',corePath:base,langPath:base.slice(0,-1),gzip:true});t='';
- try{for(let i=de;i<=ate;i++){st(`Reconhecendo o texto da página ${i} (${i-de+1} de ${ate-de+1})… pode levar alguns segundos por página.`);const pg=await doc.getPage(i),vp=pg.getViewport({scale:2}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
-  await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;t+=(await w.recognize(cv)).data.text+'\n'}}finally{await w.terminate()}
- if((t.match(/[A-Za-zÀ-ú]/g)||[]).length<100)throw ERRU('Não achei texto nessas páginas, nem reconhecendo a imagem. Tente outras páginas ou cole o texto.');return t}
-function fcPrompt(tx,n){return `Crie ${n} flashcards de estudo em português a partir do material abaixo. Uma linha por cartão, no formato: pergunta | resposta. Sem numeração e sem texto extra.\n\n${tx}`}
-function fcSalvar(cards){let d=S.fc.decks.find(x=>x.id===ui.fcDeck);
- if(!d){const nome=($('#fcNome')?.value||'').trim(),disc=$('#fcDisc')?.value||'',ds=S.disc.find(x=>x.id===disc);d={id:uid(),nome:nome||(ds?ds.nome:'Flashcards'),disc,cards:[]};S.fc.decks.push(d)}
- d.cards.push(...cards.map(c=>({id:uid(),f:c.f,v:c.v,box:0,prox:''})));return d}
-function lerLista(t){t=t.trim();try{const a=JSON.parse(t.slice(t.indexOf('['),t.lastIndexOf(']')+1));if(Array.isArray(a))return a.map(c=>({f:String(c.f||c.pergunta||c.frente||'').trim(),v:String(c.v||c.resposta||c.verso||'').trim()})).filter(c=>c.f&&c.v)}catch(e){}
- return t.split('\n').map(l=>l.replace(/^\s*(?:\d+[.)-]|[-*•])\s*/,'')).map(l=>{const i=l.indexOf('|');return i<0?null:{f:l.slice(0,i).trim(),v:l.slice(i+1).trim()}}).filter(c=>c&&c.f&&c.v)}
-function modalFcDeck(){const d=S.fc.decks.find(x=>x.id===ui.fcDeck);if(!d)return '';
- return `<h2>${esc(d.nome)}</h2><p class="sm mut" style="margin-top:-6px">${d.cards.length} cartões · ${fcHoje(d).length} pra hoje</p>
- <div class="add" style="flex-wrap:wrap;margin-top:0"><button class="bt sec mini" data-a="fcGerar" data-id="${d.id}">Gerar mais</button><button class="bt sec mini" data-a="fcNovo">${I.plus} Cartão</button><button class="bt sec mini" data-a="fcImp">Importar lista</button><button class="bt sec mini" data-a="fcRen">${I.ed} Renomear</button><button class="bt dg mini" data-a="fcDel">Apagar baralho</button></div>
- ${d.cards.map(c=>`<div class="row"><span class="tx"><b>${esc(c.f)}</b><br><small class="mut">${esc(c.v)}</small></span><button class="ib sm" data-a="fcCEd" data-c2="${c.id}" aria-label="Editar">${I.ed}</button><button class="ib sm" data-a="fcCDel" data-c2="${c.id}" aria-label="Apagar">${I.x}</button></div>`).join('')||vazio('Sem cartões.')}
- <div class="acts"><button class="bt" data-a="fechar">Fechar</button></div>`}
-function modalFcEst(){const d=S.fc.decks.find(x=>x.id===ui.fcDeck),q=ui.fcQ||[];if(!d)return '';
- if(!q.length)return `<h2>${esc(d.nome)}</h2><p>Pronto por hoje! ${ui.fcN||0} cartões revisados.</p><div class="acts"><button class="bt" data-a="fechar">Fechar</button></div>`;
- const c=d.cards.find(x=>x.id===q[0]);
- return `<h2>${esc(d.nome)}</h2><p class="sm mut" style="margin-top:-6px">${q.length} restante${q.length>1?'s':''}</p><div class="fcc">${esc(c.f)}</div>
- ${ui.fcVer?`<div class="fcc v">${esc(c.v)}</div><div class="acts" style="justify-content:stretch"><button class="bt dg" style="flex:1" data-a="fcNota" data-n="0">Errei</button><button class="bt sec" style="flex:1" data-a="fcNota" data-n="1">Difícil</button><button class="bt" style="flex:1" data-a="fcNota" data-n="2">Acertei</button></div>`:`<button class="bt full" data-a="fcVer">Mostrar resposta</button>`}
- <div class="acts"><button class="bt sec" data-a="fechar">Parar</button></div>`}
+function faculdade(){return `<div class="card" style="padding:4px"><div class="tabs" style="margin:0">${[['disc','Faltas e notas'],['grade','Grade'],['prz','Provas']].map(([p,n])=>`<button class="${ui.fac===p?'at':''}" data-a="fac" data-p="${p}">${n}</button>`).join('')}</div></div>`+
+ (ui.fac==='disc'?disciplinas()+`<button class="bt full" data-a="dNova" style="margin-top:14px">${I.plus} Disciplina</button><p class="sm mut">Regra da UFRGS: frequência mínima de 75%. O limite é 25% dos encontros do semestre, calculado pelos créditos (créditos × 15 ÷ 2; ex.: 6 créditos → 45 encontros → 11 faltas).</p>`:ui.fac==='grade'?grade():listaPrazos())}
 
 function streak(h){let n=0,d=addD(hoje(),0);if(!h.feitos[ymd(d)])d=addD(d,-1);while(h.feitos[ymd(d)]){n++;d=addD(d,-1)}return n}
 function habitos(){return S.habitos.map(h=>{const hk=hojeK(),on=!!h.feitos[hk],s=streak(h);
@@ -921,33 +872,6 @@ tEd:d=>{const t=S.tasks.find(x=>x.id===d.id),rep=t.per==='d'&&t.dias&&t.dias.len
   if(r==='dsem'){const ds=[0,1,2,3,4,5,6].filter(i=>v['dias_'+i]);if(ds.length)t.dias=ds}
   if(r==='mdia'){const n=Math.round(num(v.dia));if(n>=1&&n<=31)t.dia=n}
   t.hora=v.hora||'';const ant=t.sub||[];t.sub=v.sub.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>ant.find(y=>y.t===x)||{id:uid(),t:x,feito:null});if(!t.sub.length)delete t.sub});shRep()},
-fcGerar:d=>{ui.fcDeck=d.id||'';abrir(modalFcGerar)},
-fcGo:async()=>{const st=$('#fcSt'),b=$('#fcGo'),sel=$('#fcDeck');if(sel)ui.fcDeck=sel.value;let tx=$('#fcTx').value.trim();const f=$('#fcArq').files[0],n=+$('#fcN').value;
- b.disabled=true;st.textContent='Lendo o material…';
- const sts=m=>{const x=$('#fcSt');if(x)x.textContent=m},de=Math.round(num($('#fcDe').value))||0,ate=Math.round(num($('#fcAte').value))||0;
- try{if(f)tx+=(tx?'\n\n':'')+(/\.pdf$/i.test(f.name)||f.type==='application/pdf'?await lerPdf(f,de,ate,sts):await f.text())}catch(e){b.disabled=false;return st.textContent=e.u?e.message:'Não consegui ler o arquivo. Tente de novo ou cole o texto.'}
- tx=tx.replace(/[ \t]+/g,' ').trim();if(tx.length<40){b.disabled=false;return st.textContent='Coloque mais material (pelo menos um parágrafo). O título do livro não basta: cole o texto ou anexe o PDF.'}
- if(tx.length>40000)tx=tx.slice(0,40000);ui.fcTx=tx;ui.fcNq=n;st.textContent='Gerando os cartões… pode levar uns 30 segundos.';
- const ds=S.disc.find(x=>x.id===($('#fcDisc')?.value||(S.fc.decks.find(y=>y.id===ui.fcDeck)||{}).disc)),tema=(S.fc.decks.find(y=>y.id===ui.fcDeck)||{}).nome||$('#fcNome')?.value||(ds&&ds.nome)||'';
- try{const r=await fetch(API+'/fc',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({texto:tx,n,tema})}),j=await r.json();if(!r.ok||!j.cards)throw new Error(j.erro||'erro');
-  const d=fcSalvar(j.cards);salvar();fechar();ui.fac='fc';render();toast(`${j.cards.length} cartões criados em ${d.nome}`)}
- catch(e){b.disabled=false;st.innerHTML=`Não deu pra gerar agora (${esc(e.message||'sem conexão')}). Alternativa: copie o pedido, cole no ChatGPT ou Claude e traga a resposta de volta.<br><button class="bt sec mini" data-a="fcCopiar" style="margin-top:6px">Copiar pedido</button> <button class="bt sec mini" data-a="fcImpG" style="margin-top:6px">Colar resposta</button>`}},
-fcCopiar:async()=>{try{await navigator.clipboard.writeText(fcPrompt(ui.fcTx,ui.fcNq||15));toast('Pedido copiado')}catch(e){toast('Não consegui copiar')}},
-fcImpG:()=>{const sel=$('#fcDeck'),nome=($('#fcNome')?.value||'').trim(),disc=$('#fcDisc')?.value||'';if(sel)ui.fcDeck=sel.value;ui.fcPend={nome,disc};A.fcImp()},
-fcImp:()=>form('Importar cartões',[{k:'t',l:'Lista de cartões',t:'area',rows:8,req:1,ph:'pergunta | resposta\npergunta | resposta',dica:'Uma linha por cartão, separando pergunta e resposta com |. Também aceita a resposta em JSON.'}],v=>{const L=lerLista(v.t);if(!L.length)return toast('Não achei cartões no formato pergunta | resposta');
- let d=S.fc.decks.find(x=>x.id===ui.fcDeck);if(!d){const p=ui.fcPend||{},ds=S.disc.find(x=>x.id===p.disc);d={id:uid(),nome:p.nome||(ds?ds.nome:'Flashcards'),disc:p.disc||'',cards:[]};S.fc.decks.push(d);ui.fcDeck=d.id}
- d.cards.push(...L.map(c=>({id:uid(),f:c.f,v:c.v,box:0,prox:''})));ui.fcPend=null;ui.fac='fc';toast(`${L.length} cartões importados`);setTimeout(()=>abrir(modalFcDeck),0)},'Importar'),
-fcAbrir:d=>{ui.fcDeck=d.id;abrir(modalFcDeck)},
-fcNovo:()=>form('Novo cartão',[{k:'f',l:'Frente (pergunta)',t:'area',rows:3,req:1},{k:'v',l:'Verso (resposta)',t:'area',rows:3}],v=>{const d=S.fc.decks.find(x=>x.id===ui.fcDeck);if(v.f.trim())d.cards.push({id:uid(),f:v.f.trim(),v:v.v.trim(),box:0,prox:''});setTimeout(()=>abrir(modalFcDeck),0)}),
-fcCEd:d=>{const dk=S.fc.decks.find(x=>x.id===ui.fcDeck),c=dk.cards.find(x=>x.id===d.c2);form('Editar cartão',[{k:'f',l:'Frente (pergunta)',t:'area',rows:3,v:c.f,req:1},{k:'v',l:'Verso (resposta)',t:'area',rows:3,v:c.v}],v=>{c.f=v.f.trim()||c.f;c.v=v.v.trim();setTimeout(()=>abrir(modalFcDeck),0)})},
-fcCDel:d=>{apagar('Cartão apagado',()=>{const dk=S.fc.decks.find(x=>x.id===ui.fcDeck);dk.cards=dk.cards.filter(x=>x.id!==d.c2)});refresh()},
-fcRen:()=>{const d=S.fc.decks.find(x=>x.id===ui.fcDeck);form('Renomear baralho',[{k:'n',l:'Nome',v:d.nome,req:1},{k:'disc',l:'Disciplina',t:'select',v:d.disc,op:[['','—'],...S.disc.map(x=>[x.id,x.nome])]}],v=>{d.nome=v.n.trim()||d.nome;d.disc=v.disc;setTimeout(()=>abrir(modalFcDeck),0)})},
-fcDel:()=>{fechar();apagar('Baralho apagado',()=>S.fc.decks=S.fc.decks.filter(x=>x.id!==ui.fcDeck))},
-fcEst:d=>{const dk=S.fc.decks.find(x=>x.id===d.id);ui.fcDeck=d.id;ui.fcQ=fcHoje(dk).map(c=>c.id).sort(()=>Math.random()-.5);ui.fcVer=false;ui.fcN=0;abrir(modalFcEst)},
-fcVer:()=>{ui.fcVer=true;refresh()},
-fcNota:d=>{const dk=S.fc.decks.find(x=>x.id===ui.fcDeck),id=ui.fcQ.shift(),c=dk.cards.find(x=>x.id===id),n=+d.n;
- if(n===0){c.box=0;c.prox=hojeK();ui.fcQ.push(id)}else{ui.fcN++;if(n===1)c.prox=ymd(addD(hoje(),1));else{c.prox=ymd(addD(hoje(),FCI[Math.min(c.box||0,FCI.length-1)]));c.box=Math.min((c.box||0)+1,FCI.length-1)}}
- ui.fcVer=false;salvar();refresh();if(!ui.fcQ.length)render()},
 revChk:d=>{S.revFeitas[d.k]=S.revFeitas[d.k]?0:1;salvar();render();refresh()},
 qAdd:()=>{const i=$('#qIn'),v=i.value.trim();if(!v)return;const r=parseRapido(v);if(!r)return toast('Não achei a data. Ex.: dentista dia 4 de dezembro às 15h');
  UNDO=JSON.stringify(S);S.eventos.push({id:uid(),t:r.t,tipo:'outro',data:r.data,hora:r.hora,cor:CORES[1]});salvar();ui.cal=new Date(pd(r.data).getFullYear(),pd(r.data).getMonth(),1);render();toast(`${r.t} · ${fmtC(r.data)}${r.hora?' às '+r.hora:''}`,1)},
@@ -1104,7 +1028,7 @@ document.addEventListener('input',e=>{const c=e.target.dataset?.c;
  if(c==='sKg'||c==='sRp'){const ex=S.sessao.ex[+e.target.dataset.i],j=+e.target.dataset.j,x=ex.sets[j];x[c==='sKg'?'kg':'reps']=e.target.value;
   const a=ex.sets[0];if(c==='sKg'&&!x.aq&&a&&a.aq&&j===1){a.kg=metade(x.kg);const inp=document.querySelector(`[data-c=sKg][data-i="${e.target.dataset.i}"][data-j="0"]`);if(inp)inp.value=a.kg}gravar()}
  if(/^rel(Tx|Lk|Ti|De|Ate)$/.test(c)){const r=S.ic.rels.find(x=>x.id===ui.relK);if(!r)return;const f={relTx:'texto',relLk:'link',relTi:'titulo',relDe:'de',relAte:'ate'}[c];r[f]=e.target.value;if(f==='de'&&r.ate<r.de)r.ate=r.de;salvar();const h=$('#relH');if(h&&r.de)h.textContent=dur(icTot(pd(r.de).getTime(),addD(pd(r.ate||r.de),1).getTime()))+' trabalhadas nesse período'}});
-document.addEventListener('change',e=>{const t=e.target,c=t.dataset?.c;if(t.name==='rep')shRep();if(t.id==='fcDeck')$('#fcNovo').style.display=t.value?'none':'';if(!c)return;
+document.addEventListener('change',e=>{const t=e.target,c=t.dataset?.c;if(t.name==='rep')shRep();if(!c)return;
  if(c==='avNota'||c==='itNota')setTimeout(()=>{const a=document.activeElement,id=a?.dataset?.id,cc=a?.dataset?.c,ii=a?.dataset?.i;render();if(id&&cc){const n=document.querySelector(`[data-c="${cc}"][data-id="${id}"]${ii!=null?`[data-i="${ii}"]`:''}`);n&&n.focus()}},0);
  if(c==='descS'){S.descanso=+t.value;gravar()}
  if(c==='aqS'){S.aquec=t.checked;gravar();toast(t.checked?'Aquecimento entra a partir do próximo treino':'Sem aquecimento a partir do próximo treino')}
