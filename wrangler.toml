@@ -7,5 +7,13 @@ workers_dev = true
 binding = "ORG"
 id = "88b4024daf2b4cf58080df64c96d3797"
 
+[[durable_objects.bindings]]
+name = "COFRE"
+class_name = "Cofre"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Cofre"]
+
 [triggers]
 crons = ["*/5 * * * *"]

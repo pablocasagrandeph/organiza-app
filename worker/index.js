@@ -112,6 +112,26 @@ async function rodar(env) {
   }
 }
 
+export class Cofre {
+  constructor(ctx) { this.st = ctx.storage; }
+  async fetch(req) {
+    const v = (await this.st.get('v')) || 0;
+    if (req.method === 'GET') return v ? json({ v, d: await this.st.get('d'), t: await this.st.get('t') }) : json({ erro: 'nao encontrado' }, 404);
+    const b = await req.json().catch(() => null);
+    if (!b || typeof b.d !== 'string' || b.d.length < 20) return json({ erro: 'dados' }, 400);
+    if (b.d.length > 1900000) return json({ erro: 'tamanho' }, 413);
+    if ((b.base || 0) !== v) return json({ v, d: await this.st.get('d') }, 409);
+    const t = Date.now();
+    await this.st.put({ v: v + 1, d: b.d, t });
+    return json({ v: v + 1, t });
+  }
+}
+
+async function cofre(req, bid, env) {
+  if (!/^[0-9a-f]{40}$/.test(bid)) return json({ erro: 'id' }, 400);
+  return env.COFRE.get(env.COFRE.idFromName(bid)).fetch(req);
+}
+
 export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: H });
@@ -122,6 +142,7 @@ export default {
       if (req.method === 'GET' && p[0] === 'pend') return await pend(p[1], env);
       if (req.method === 'DELETE' && p[0] === 'u') return await apagar(p[1], env);
       if ((req.method === 'GET' || req.method === 'PUT') && p[0] === 'b') return await backup(req, p[1] || '', env);
+      if ((req.method === 'GET' || req.method === 'PUT') && p[0] === 's') return await cofre(req, p[1] || '', env);
       if (p.length === 0) return json({ ok: true, app: 'organiza' });
       return json({ erro: 'rota' }, 404);
     } catch (e) {
