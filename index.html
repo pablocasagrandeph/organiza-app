@@ -239,6 +239,10 @@ details summary{cursor:pointer;font-weight:700;color:var(--pri);min-height:40px;
 .mud{display:inline-block;font:600 11px system-ui;background:#fde68a;color:#7c4a03;border-radius:6px;padding:1px 6px;margin-left:6px;white-space:nowrap}
 .lks{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.lks a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--acc);font-weight:600;text-decoration:none;font-size:14px}
 .cd u.fa{border-radius:1px}
+.gr .bl.eb{cursor:pointer;border:0;border-left:4px solid var(--c);text-align:left;color:inherit;font-family:inherit}
+.eh{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:10px 12px;margin:8px 0}.eh .row{padding:0;border:0}.eh .ck{width:36px;height:36px}
+.dif{font-weight:700;font-size:13px;margin-left:6px}.dif.p{color:var(--ok)}.dif.n{color:#e5484d}
+.mcat{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 0}
 .relb{width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;font:inherit;color:inherit}
 .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .wd{background:var(--pri2);border-radius:10px;padding:6px 3px;text-align:center;min-height:74px;display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -297,28 +301,28 @@ const sv=(p,w=2.2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 const I={
 x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),plus:sv('<path d="M12 5v14M5 12h14"/>'),ok:sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>',3),
 l:sv('<path d="M15 5l-7 7 7 7"/>'),r:sv('<path d="M9 5l7 7-7 7"/>'),
-pin:sv('<path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7"/>',2),ist0:sv('<rect x="4" y="4" width="16" height="16" rx="2"/>',2),ist1:sv('<path d="M4 12h13M12 6l6 6-6 6"/>',2.4),ist2:sv('<path d="M4 12.5l5 5L20 6.5"/>',2.6),bell:sv('<path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 20.5a2 2 0 004 0"/>',2),
+pin:sv('<path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7"/>',2),ist0:sv('<rect x="4" y="4" width="16" height="16" rx="2"/>',2),ist1:sv('<path d="M4 12h13M12 6l6 6-6 6"/>',2.4),ist2:sv('<path d="M4 12.5l5 5L20 6.5"/>',2.6),book:sv('<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 21V5M8 7h7"/>',2),cart:sv('<path d="M3 4h2l2.4 11h10.2L20 8H6.3M9 20a1 1 0 100-2 1 1 0 000 2zM17 20a1 1 0 100-2 1 1 0 000 2z"/>',2),bell:sv('<path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 20.5a2 2 0 004 0"/>',2),
 ed:sv('<path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/>',2),
 home:sv('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',2),tk:sv('<path d="M4 7h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4zM14 7v10" />',2),
 cap:sv('<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5"/>',2),rep:sv('<path d="M17 2l3 3-3 3M4 11V9a4 4 0 014-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 01-4 4H4"/>',2),
 gym:sv('<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>',2.4),map:sv('<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',2),
 wal:sv('<path d="M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 7l12-3v3M16 13h2"/>',2),gear:sv('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',2),
 ext:sv('<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',2),flask:sv('<path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 006.2 21h11.6a2 2 0 001.7-2.5L14 9V3M7 15h10"/>',2),chart:sv('<path d="M4 19h16M6 15l4-4 3 3 6-7"/>',2)};
-const PAGS=[['inicio','Início',I.home],['ru','RU e cardápio',I.tk],['faculdade','Faculdade',I.cap],['ic','IC',I.flask],['habitos','Hábitos',I.rep],['academia','Academia',I.gym],['rotas','Rotas',I.map],['financas','Finanças',I.wal],['ajustes','Ajustes',I.gear]];
+const PAGS=[['inicio','Início',I.home],['ru','RU e cardápio',I.tk],['faculdade','Faculdade',I.cap],['estudos','Estudos',I.book],['ic','IC',I.flask],['habitos','Hábitos',I.rep],['academia','Academia',I.gym],['rotas','Rotas',I.map],['mercado','Mercado',I.cart],['financas','Finanças',I.wal],['ajustes','Ajustes',I.gear]];
 
 function migIc(){S.ic.tar=(S.ic.tar||[]).map(t=>t.n!=null?t:{id:t.id,n:2,t:t.t,st:t.feito?2:0});if(!S.links)S.links=LINKS0.map(x=>({id:uid(),...x}))}
 const LINKS0=[{n:'Moodle',u:'https://moodle.ufrgs.br/login/login.php'},{n:'Portal do Aluno',u:'https://www1.ufrgs.br/sistemas/portal/login?Destino=ccd7f388f9a3e25ef6aff3b98c773f65'},{n:'Chasque (e-mail)',u:'https://webmail.ufrgs.br/chasque/'}];
 const PERFIS={vitoria:{nome:'Vitória',mods:{overleaf:true}},pablo:{nome:'Pablo',nomes:{ic:'VBraille'}}};
-const MODS=[['ru','RU e cardápio'],['ic','IC'],['habitos','Hábitos'],['academia','Academia'],['rotas','Rotas'],['financas','Finanças']];
+const MODS=[['ru','RU e cardápio'],['estudos','Estudos'],['ic','IC'],['habitos','Hábitos'],['academia','Academia'],['rotas','Rotas'],['mercado','Mercado'],['financas','Finanças']];
 const modOn=v=>!MODS.some(m=>m[0]===v)||S.mods[v]!==false;
 const nomePag=v=>(S.nomes&&S.nomes[v])||PAGS.find(p=>p[0]===v)[1];
-const padrao=()=>({iniciado:false,tasks:[],dias:{},eventos:[],ru:{tickets:0,min:3,id:'RU06',num:''},disc:[],habitos:[],treinos:[],treinoLog:[],peso:[],sessao:null,descanso:90,aquec:true,ativ:[],plano:null,gen:null,ic:{tar:[],ses:[],run:null,rel:{},rels:[],ov:null},rotas:[],fin:{meses:{},fixos:[],entFixas:[]},notif:{ativo:false,prazos:true,marcos:[30,14,7,3,1,0],tickets:true,contas:true,marcosC:[10,2,0],habitos:false,agua:false,aguaH:2,revisoes:true,esqProva:true,tarefas:true,faltas:true,overleaf:true},revFeitas:{},mods:{},nomes:{},perfil:'',links:null,avisados:{},ultAgua:0,push:null,pushSub:null,bk:null});
+const padrao=()=>({iniciado:false,tasks:[],dias:{},eventos:[],ru:{tickets:0,min:3,id:'RU06',num:''},disc:[],habitos:[],treinos:[],treinoLog:[],peso:[],sessao:null,descanso:90,aquec:true,ativ:[],plano:null,gen:null,ic:{tar:[],ses:[],run:null,rel:{},rels:[],ov:null},rotas:[],fin:{meses:{},fixos:[],entFixas:[]},notif:{ativo:false,prazos:true,marcos:[30,14,7,3,1,0],tickets:true,contas:true,marcosC:[10,2,0],habitos:false,agua:false,aguaH:2,revisoes:true,esqProva:true,tarefas:true,faltas:true,overleaf:true},revFeitas:{},mods:{},nomes:{},perfil:'',links:null,cron:{de:'',ate:'',bl:[],reg:{}},merc:{itens:[],freq:[],cat:'Mercearia'},avisados:{},ultAgua:0,push:null,pushSub:null,bk:null});
 let S;
 try{const p=padrao(),l=JSON.parse(localStorage.getItem(K)||'{}');S=Object.assign(p,l);S.notif=Object.assign(padrao().notif,l.notif||{});S.ru=Object.assign(padrao().ru,l.ru||{});S.fin=Object.assign(padrao().fin,l.fin||{});S.ic=Object.assign(padrao().ic,l.ic||{});delete S.fc;migIc();if(!S.ru.escolhido)S.ru.id='RU06';
  if(!S.ic.relMig){Object.entries(S.ic.rel||{}).forEach(([k,r])=>{if(r&&(r.texto||r.link))S.ic.rels.push({id:uid(),de:k,ate:ymd(addD(pd(k),6)),titulo:'Relatório semanal',texto:r.texto||'',link:r.link||''})});S.ic.relMig=1}}catch(e){S=padrao()}
 const gravar=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const salvar=()=>{gravar();agSync();agBk()};
-const API='https://organiza.pablocasagrandeph.workers.dev',VERSAO='0.8';
+const API='https://organiza.pablocasagrandeph.workers.dev',VERSAO='0.9';
 const MARCOSC=[[10,'10 dias'],[5,'5 dias'],[2,'2 dias'],[1,'1 dia'],[0,'No dia']];
 const ui={view:'inicio',cal:new Date(hoje().getFullYear(),hoje().getMonth(),1),aba:'d',fac:'disc',fin:hojeK().slice(0,7),ruDia:null,diaK:null,tr:null,aberta:{},exN:null,relK:null,trocaI:0,trocaQ:''};
 let CARD=null;
@@ -403,7 +407,7 @@ function tarefas(){const a=ui.aba,k=chave[a](),l=tarLista(a).sort((x,y)=>(y.pin?
  ${a==='d'&&(di.length||nt)?`<h3 style="margin-top:16px;font-size:16px">Hoje no calendário</h3>${nt?`<button class="nota" data-a="dia" data-k="${hk}" aria-label="Abrir anotação de hoje">${esc(nt)}</button>`:''}${di.map(it=>`<div class="row${it.feito?' dn':''}">${chk(it.feito,'diaChk',`data-k="${hk}" data-id="${it.id}"`)}<span class="tx">${esc(it.t)}</span></div>`).join('')}`:''}
  </section>`}
 
-function inicio(){return (S.iniciado?'':boasVindas())+climaV()+aulasHoje()+revisoesHoje()+prazos()+calendario()+tarefas()}
+function inicio(){return (S.iniciado?'':boasVindas())+climaV()+aulasHoje()+(modOn('estudos')?estudosHoje():'')+revisoesHoje()+prazos()+calendario()+tarefas()}
 
 function modalDia(){const k=ui.diaK,d=S.dias[k]||{nota:'',itens:[]},ev=S.eventos.filter(e=>e.data===k),dd=diasAte(k);
  return `<h2>${fmtL(k)}</h2><p class="mut sm" style="margin:-6px 0 8px">${quando(dd)}</p>
@@ -471,11 +475,47 @@ function grade(){const ds=[1,2,3,4,5],all=S.disc.flatMap(d=>(d.hor||[]).map(h=>(
  const lo=Math.floor(Math.min(...all.map(x=>minu(x.h.ini)))/60)*60,hi=Math.ceil(Math.max(...all.map(x=>minu(x.h.fim)))/60)*60,PX=0.9,H=(hi-lo)*PX,hj=hoje().getDay();
  let hs='';for(let t=lo;t<=hi;t+=60)hs+=`<span class="hh" style="top:${(t-lo)*PX+24}px">${t/60}h</span>`;
  return `<section class="card"><h2 style="margin-bottom:10px">Grade horária</h2><div class="gr" style="--n:${ds.length}"><div style="position:relative;height:${H+24}px">${hs}</div>${ds.map(dw=>`<div class="col"><div class="hd2"${dw===hj?' style="color:var(--pri)"':''}>${DIAS[dw]}</div><div style="position:relative;height:${H}px;${dw===hj?'background:color-mix(in srgb,var(--pri) 7%,transparent)':''}">${all.filter(x=>+x.h.d===dw).map(({d,h})=>`<div class="bl" style="--c:${esc(d.cor||CORES[2])};top:${(minu(h.ini)-lo)*PX}px;height:${Math.max(18,(minu(h.fim)-minu(h.ini))*PX)}px"><b>${esc(d.nome)}</b>${esc(h.ini)}–${esc(h.fim)}</div>`).join('')}</div></div>`).join('')}</div></section>`}
+function modalFaltas(){const L=S.disc.flatMap(d=>(d.fdias||[]).map(k=>({d,k}))).sort((a,b)=>b.k.localeCompare(a.k)),cnt={};L.forEach(({k})=>{const w=pd(k).getDay();cnt[w]=(cnt[w]||0)+1});
+ const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+ return `<h2>Dias que faltei</h2>${L.length?`<p class="sm mut" style="margin-top:-6px">${L.length} falta(s) com dia marcado${top.length?' · mais em '+top.slice(0,2).map(([w,n])=>`${DSL[w]} (${n})`).join(', '):''}</p>`:''}
+ ${L.map(({d,k})=>`<div class="ev" style="--c:${esc(d.cor||CORES[2])}"><span>${DIAS[pd(k).getDay()]} ${pd(k).getDate()}/${pad(pd(k).getMonth()+1)}</span><b>${esc(d.nome)}</b><button class="ib sm" data-a="fdDel" data-id="${d.id}" data-k="${k}" aria-label="Remover falta">${I.x}</button></div>`).join('')||vazio('Nenhuma falta com dia marcado. Ao tocar no + da disciplina, você escolhe o dia.')}
+ <div class="acts"><button class="bt" data-a="fechar">Fechar</button></div>`}
+const estNoPer=k=>{const c=S.cron;return (!c.de||k>=c.de)&&(!c.ate||k<=c.ate)};
+const estDe=k=>estNoPer(k)?S.cron.bl.filter(b=>b.dias.includes(pd(k).getDay())&&!(b.desde>k)).sort((a,b)=>a.ini.localeCompare(b.ini)):[];
+const estMin=(b,r)=>r&&r.ini&&r.fim?Math.max(0,minu(r.fim)-minu(r.ini)):0;
+const hm=m=>{const s=m<0?'−':'';m=Math.abs(m);return s+(m>=60?Math.floor(m/60)+'h'+(m%60?pad(m%60):''):m+'min')};
+function estBloco(b,k,mini){const r=S.cron.reg[k+':'+b.id]||{},pl=minu(b.fim)-minu(b.ini),fz=estMin(b,r),sub=b.sub||[],f=r.f||[];
+ const dif=r.ok&&fz!==pl?`<span class="dif ${fz>pl?'p':'n'}">${fz>pl?'+':''}${hm(fz-pl)}</span>`:'';
+ return `<div class="eh" style="--c:${esc(b.cor)}"><div class="row${r.ok?' dn':''}">${chk(r.ok,'estOk',`data-id="${b.id}" data-k="${k}"`)}<span class="tx"${mini?` data-a="ir" data-v="estudos" role="button" style="cursor:pointer"`:''}><b>${esc(b.t)}</b><br><small class="mut">${esc(b.ini)}–${esc(b.fim)}${r.ok?` · fiz ${esc(r.ini)}–${esc(r.fim)}`:''}${sub.length?` · ${f.filter(x=>sub.some(y=>y.id===x)).length}/${sub.length}`:''}</small>${dif}</span>${mini?'':`<button class="bt mini sec" data-a="estReg" data-id="${b.id}" data-k="${k}">Horário real</button>`}</div>
+ ${mini?'':sub.map(x=>`<div class="row${f.includes(x.id)?' dn':''}" style="margin-left:34px">${chk(f.includes(x.id),'estSub',`data-id="${b.id}" data-k="${k}" data-s="${x.id}"`)}<span class="tx">${esc(x.t)}</span></div>`).join('')}</div>`}
+function estudosHoje(){const k=hojeK(),L=estDe(k);if(!L.length)return '';
+ return `<section class="card" style="padding:12px 14px"><div class="hd" style="margin-bottom:4px"><h2 style="font-size:16px">Estudos de hoje</h2><button class="bt mini sec" data-a="ir" data-v="estudos">Abrir</button></div>${L.map(b=>estBloco(b,k,1)).join('')}</section>`}
+function estudos(){const c=S.cron,k=ui.estK||hojeK(),L=estDe(k),bl=c.bl,sg=seg(hoje());
+ const ds=[1,2,3,4,5];if(bl.some(b=>b.dias.includes(6)))ds.push(6);if(bl.some(b=>b.dias.includes(0)))ds.push(0);
+ let pl=0,fz=0,ph=0;for(let i=0;i<7;i++){const kk=ymd(addD(sg,i));for(const b of estDe(kk)){pl+=minu(b.fim)-minu(b.ini);if(kk<=hojeK())ph+=minu(b.fim)-minu(b.ini);const r=c.reg[kk+':'+b.id];if(r&&r.ok)fz+=estMin(b,r)}}
+ let gr='';if(bl.length){const lo=Math.floor(Math.min(...bl.map(b=>minu(b.ini)))/60)*60,hi=Math.ceil(Math.max(...bl.map(b=>minu(b.fim)))/60)*60,PX=0.9,H=(hi-lo)*PX,hj=hoje().getDay();let hs='';for(let t=lo;t<=hi;t+=60)hs+=`<span class="hh" style="top:${(t-lo)*PX+24}px">${t/60}h</span>`;
+  gr=`<div class="gr" style="--n:${ds.length}"><div style="position:relative;height:${H+24}px">${hs}</div>${ds.map(dw=>`<div class="col"><div class="hd2"${dw===hj?' style="color:var(--pri)"':''}>${DIAS[dw]}</div><div style="position:relative;height:${H}px;${dw===hj?'background:color-mix(in srgb,var(--pri) 7%,transparent)':''}">${bl.filter(b=>b.dias.includes(dw)).map(b=>`<button class="bl eb" data-a="estEd" data-id="${b.id}" style="--c:${esc(b.cor)};top:${(minu(b.ini)-lo)*PX}px;height:${Math.max(18,(minu(b.fim)-minu(b.ini))*PX)}px"><b>${esc(b.t)}</b>${esc(b.ini)}–${esc(b.fim)}</button>`).join('')}</div></div>`).join('')}</div>`}
+ return `<section class="card"><div class="calh"><button class="ib" data-a="estDia" data-n="-1" aria-label="Dia anterior">${I.l}</button><h2 style="font-size:17px">${k===hojeK()?'Hoje':esc(fmtL(k))}</h2><button class="ib" data-a="estDia" data-n="1" aria-label="Próximo dia">${I.r}</button></div>
+ ${L.map(b=>estBloco(b,k)).join('')||vazio(estNoPer(k)?'Nenhum bloco de estudo neste dia.':'Fora do período do cronograma.')}
+ <p class="sm mut" style="margin:8px 0 0">Marque o bloco quando terminar. Se estudou mais ou menos que o planejado, toque em “Horário real”.</p></section>
+ <section class="card"><h2>Esta semana</h2><div class="sum"><div><small>Planejado</small><b>${hm(pl)}</b></div><div><small>Feito</small><b>${hm(fz)}</b></div><div><small>Saldo até hoje</small><b style="color:${fz-ph>=0?'var(--ok)':'#e5484d'}">${fz-ph>0?'+':''}${hm(fz-ph)}</b></div></div><p class="sm mut" style="margin:8px 0 0">O saldo compara o que você fez com o planejado de segunda até hoje.</p></section>
+ <section class="card"><div class="hd"><h2>Cronograma</h2><button class="bt mini sec" data-a="estEd">${I.plus} Bloco</button></div>
+ <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px"><label class="fld"><span>De</span><input type="date" data-c="estDe" value="${esc(c.de)}"></label><label class="fld"><span>Até</span><input type="date" data-c="estAte" value="${esc(c.ate)}"></label></div>
+ <p class="sm mut" style="margin:0 0 10px">Os blocos se repetem toda semana dentro desse período${c.de||c.ate?'':' (sem datas, vale sempre)'}. Toque num bloco da grade para editar.</p>
+ ${gr||vazio('Crie blocos de estudo: matéria, dias da semana, horário e um checklist do que fazer.')}</section>`}
+const MCATS=['Hortifrúti','Açougue e frios','Padaria','Laticínios','Mercearia','Bebidas','Limpeza','Higiene','Outros'];
+function mercado(){const m=S.merc,L=m.itens,ok=L.filter(x=>x.ok).length,fr=m.freq.filter(f=>!L.some(x=>x.t.toLowerCase()===f.t.toLowerCase())).sort((a,b)=>b.n-a.n).slice(0,14);
+ return `<section class="card"><div class="hd"><h2>Lista de mercado</h2>${L.length?`<span class="tag">${ok}/${L.length}</span>`:''}</div>
+ <div class="add"><input id="mIn" data-enter="mAdd" placeholder="Ex.: 2 leite" aria-label="Item"><button class="bt" data-a="mAdd" aria-label="Adicionar">${I.plus}</button></div>
+ <label class="fld" style="margin-top:6px"><span class="sm">Categoria do próximo item</span><select data-c="mCat">${MCATS.map(c=>`<option${c===m.cat?' selected':''}>${c}</option>`).join('')}</select></label>
+ ${MCATS.filter(c=>L.some(x=>x.cat===c)).map(c=>`<div class="mcat">${c}</div>${L.filter(x=>x.cat===c).sort((a,b)=>(a.ok?1:0)-(b.ok?1:0)).map(x=>`<div class="row${x.ok?' dn':''}">${chk(x.ok,'mOk',`data-id="${x.id}"`)}<span class="tx" data-a="mEd" data-id="${x.id}" role="button" style="cursor:pointer">${x.q?`<b>${esc(x.q)}</b> `:''}${esc(x.t)}</span><button class="ib sm" data-a="mDel" data-id="${x.id}" aria-label="Apagar">${I.x}</button></div>`).join('')}`).join('')||vazio('Lista vazia.')}
+ ${ok?`<button class="bt full" data-a="mFim" style="margin-top:12px">Finalizar compra (${ok} ${ok>1?'itens':'item'})</button>`:''}</section>
+ ${fr.length?`<section class="card"><h2>Compra sempre</h2><p class="sm mut" style="margin-top:-4px">Toque para pôr na lista.</p><div class="chips">${fr.map(f=>`<button class="bt sec mini" data-a="mFreq" data-t="${esc(f.t)}">${I.plus} ${esc(f.t)}</button>`).join('')}</div></section>`:''}`}
 function modalLinks(){return `<h2>Links</h2>${S.links.map(l=>`<div class="row"><span class="tx"><b>${esc(l.n)}</b><br><small class="mut" style="overflow-wrap:anywhere">${esc(l.u)}</small></span><button class="ib sm" data-a="lkDel" data-id="${l.id}" aria-label="Apagar ${esc(l.n)}">${I.x}</button></div>`).join('')||vazio('Nenhum link.')}
  <label class="fld"><span>Nome</span><input id="lkN" placeholder="Ex.: Matrícula"></label><label class="fld"><span>Endereço</span><input id="lkU" inputmode="url" placeholder="https://..."></label>
  <div class="acts"><button class="bt sec" data-a="fechar">Fechar</button><button class="bt" data-a="lkAdd">${I.plus} Adicionar</button></div>`}
 function faculdade(){return `<div class="lks" style="margin-bottom:12px">${S.links.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join('')}<button class="ib sm" data-a="lkEd" aria-label="Editar links">${I.ed}</button></div><div class="card" style="padding:4px"><div class="tabs" style="margin:0">${[['disc','Faltas e notas'],['grade','Grade'],['prz','Provas']].map(([p,n])=>`<button class="${ui.fac===p?'at':''}" data-a="fac" data-p="${p}">${n}</button>`).join('')}</div></div>`+
- (ui.fac==='disc'?disciplinas()+`<button class="bt full" data-a="dNova" style="margin-top:14px">${I.plus} Disciplina</button><p class="sm mut">Regra da UFRGS: frequência mínima de 75%. O limite é 25% dos encontros do semestre, calculado pelos créditos (créditos × 15 ÷ 2; ex.: 6 créditos → 45 encontros → 11 faltas).</p>`:ui.fac==='grade'?grade():listaPrazos())}
+ (ui.fac==='disc'?(S.disc.some(d=>(d.fdias||[]).length)?`<button class="bt sec full" data-a="verFaltas" style="margin:0 0 12px">Ver todos os dias que faltei</button>`:'')+disciplinas()+`<button class="bt full" data-a="dNova" style="margin-top:14px">${I.plus} Disciplina</button><p class="sm mut">Regra da UFRGS: frequência mínima de 75%. O limite é 25% dos encontros do semestre, calculado pelos créditos (créditos × 15 ÷ 2; ex.: 6 créditos → 45 encontros → 11 faltas).</p>`:ui.fac==='grade'?grade():listaPrazos())}
 
 function streak(h){let n=0,d=addD(hoje(),0);if(!h.feitos[ymd(d)])d=addD(d,-1);while(h.feitos[ymd(d)]){n++;d=addD(d,-1)}return n}
 function habitos(){return S.habitos.map(h=>{const hk=hojeK(),on=!!h.feitos[hk],s=streak(h);
@@ -800,7 +840,7 @@ function ajustes(){const n=S.notif,perm=('Notification' in window)?Notification.
  <section class="card"><h2>Zona de perigo</h2><button class="bt dg full" data-a="limpar">Apagar todos os dados</button></section>
  <p class="sm mut" style="text-align:center;margin-top:20px">Organiza · versão ${VERSAO}</p>`}
 
-const V={inicio,ru,faculdade,ic,habitos:habitosV,academia,rotas:rotasV,financas,ajustes};
+const V={inicio,ru,faculdade,estudos,ic,habitos:habitosV,academia,rotas:rotasV,mercado,financas,ajustes};
 function render(){if(!V[ui.view]||!modOn(ui.view))ui.view='inicio';$('#tit').textContent=nomePag(ui.view);
  $('#nav').innerHTML=`<h2>Organiza</h2>`+PAGS.filter(p=>modOn(p[0])).map(([v,n,ic],i)=>(v==='ru'?'<small>Páginas</small>':v==='ajustes'?'<small>App</small>':'')+`<button class="${ui.view===v?'at':''}" data-a="ir" data-v="${v}">${ic}${esc(nomePag(v))}</button>`).join('');
  $('#topx').innerHTML=ui.view==='inicio'?`<button class="ib" data-a="hojeCal" aria-label="Voltar para hoje" style="width:auto;padding:0 10px;font-weight:700">Hoje</button>`:'';
@@ -1049,6 +1089,29 @@ falta:d=>{const x=S.disc.find(y=>y.id===d.id);if(+d.n<0){if(x.faltas>0){x.faltas
  form('Falta em '+x.nome,[{k:'data',l:'Dia que faltou',t:'date',v:hojeK(),req:1,dica:'Aparece no calendário, pra saber que dia da semana perdeu.'}],v=>{x.faltas++;(x.fdias||(x.fdias=[])).push(v.data)},'Registrar falta')},
 fdDel:d=>{const x=S.disc.find(y=>y.id===d.id),i=(x.fdias||[]).indexOf(d.k);if(i<0)return;UNDO=JSON.stringify(S);x.fdias.splice(i,1);x.faltas=Math.max(0,x.faltas-1);salvar();render();refresh();toast('Falta removida',1)},
 lkEd:()=>abrir(modalLinks),
+verFaltas:()=>abrir(modalFaltas),
+estDia:d=>{ui.estK=ymd(addD(pd(ui.estK||hojeK()),+d.n));if(ui.estK===hojeK())ui.estK=null;render()},
+estEd:d=>{const b=S.cron.bl.find(x=>x.id===d.id),n=!b,x=b||{t:'',dias:[],ini:'17:00',fim:'19:00',cor:CORES[S.cron.bl.length%CORES.length],sub:[]};
+ form(n?'Novo bloco de estudo':'Editar bloco',[{k:'t',l:'Matéria ou atividade',v:x.t,req:1,ph:'Ex.: Cálculo – listas'},{k:'dias',l:'Dias da semana',t:'checks',v:x.dias.map(String),op:[1,2,3,4,5,6,0].map(i=>[String(i),DIAS[i]])},
+  {k:'ini',l:'Início',t:'time',v:x.ini,req:1},{k:'fim',l:'Fim',t:'time',v:x.fim,req:1},{k:'cor',l:'Cor',t:'cor',v:x.cor},
+  {k:'sub',l:'Checklist (um item por linha)',t:'area',rows:4,v:(x.sub||[]).map(y=>y.t).join('\n'),ph:'Ex.:\nRevisar teoria\nFazer lista 3\nCorrigir exercícios'}],v=>{
+  const dias=[0,1,2,3,4,5,6].filter(i=>v['dias_'+i]);if(!dias.length)return toast('Escolha pelo menos um dia');if(v.fim<=v.ini)return toast('O fim tem que ser depois do início');
+  const ant=x.sub||[];Object.assign(x,{t:v.t.trim(),dias,ini:v.ini,fim:v.fim,cor:v.cor||x.cor,sub:v.sub.split('\n').map(y=>y.trim()).filter(Boolean).map(y=>ant.find(z=>z.t===y)||{id:uid(),t:y})});if(n)S.cron.bl.push({id:uid(),desde:hojeK(),...x})});
+ if(b)setTimeout(()=>{const a=document.querySelector('#fm .acts');if(a&&!a.querySelector('[data-a=estDel]'))a.insertAdjacentHTML('afterbegin',`<button type="button" class="bt dg" data-a="estDel" data-id="${b.id}">Apagar</button>`)},0)},
+estDel:d=>{fechar();apagar('Bloco apagado',()=>S.cron.bl=S.cron.bl.filter(x=>x.id!==d.id))},
+estOk:d=>{const b=S.cron.bl.find(x=>x.id===d.id),key=d.k+':'+d.id,r=S.cron.reg[key]||(S.cron.reg[key]={});if(r.ok){r.ok=0}else{r.ok=1;if(!r.ini){r.ini=b.ini;r.fim=b.fim}}salvar();render()},
+estSub:d=>{const key=d.k+':'+d.id,r=S.cron.reg[key]||(S.cron.reg[key]={}),f=r.f||(r.f=[]),i=f.indexOf(d.s);if(i<0)f.push(d.s);else f.splice(i,1);salvar();render()},
+estReg:d=>{const b=S.cron.bl.find(x=>x.id===d.id),key=d.k+':'+d.id,r=S.cron.reg[key]||{};
+ form('Horário real · '+b.t,[{k:'ini',l:'Comecei',t:'time',v:r.ini||b.ini,req:1},{k:'fim',l:'Terminei',t:'time',v:r.fim||b.fim,req:1,dica:`Planejado: ${b.ini}–${b.fim}. Salvar marca o bloco como feito.`}],v=>{if(v.fim<=v.ini)return toast('O fim tem que ser depois do início');S.cron.reg[key]=Object.assign(r,{ini:v.ini,fim:v.fim,ok:1});const df=minu(v.fim)-minu(v.ini)-(minu(b.fim)-minu(b.ini));setTimeout(()=>toast(df?`${df>0?'+':''}${hm(df)} em relação ao planejado`:'Igual ao planejado'),0)})},
+mAdd:()=>{const i=$('#mIn');let v=i.value.trim();if(!v)return;const m=v.match(/^(\d+(?:[.,]\d+)?\s*(?:kg|g|l|ml|un|pct|cx|dz)?)\s+(.+)$/i);S.merc.itens.push({id:uid(),t:m?m[2]:v,q:m?m[1]:'',cat:S.merc.cat,ok:false});salvar();render();$('#mIn').focus()},
+mOk:d=>{const x=S.merc.itens.find(y=>y.id===d.id);x.ok=!x.ok;salvar();render()},
+mDel:d=>{S.merc.itens=S.merc.itens.filter(x=>x.id!==d.id);salvar();render()},
+mEd:d=>{const x=S.merc.itens.find(y=>y.id===d.id);form('Item',[{k:'t',l:'Item',v:x.t,req:1},{k:'q',l:'Quantidade (opcional)',v:x.q,ph:'Ex.: 2, 1 kg'},{k:'cat',l:'Categoria',t:'select',v:x.cat,op:MCATS.map(c=>[c,c])}],v=>{x.t=v.t.trim()||x.t;x.q=v.q.trim();x.cat=v.cat})},
+mFreq:d=>{const f=S.merc.freq.find(y=>y.t===d.t);S.merc.itens.push({id:uid(),t:f.t,q:'',cat:f.cat,ok:false});salvar();render()},
+mFim:()=>{const L=S.merc.itens.filter(x=>x.ok);form('Finalizar compra',[{k:'v',l:'Total gasto (R$, opcional)',t:'num',ph:'Ex.: 187,40',dica:'Se preencher, entra como gasto em Finanças (Alimentação).'},{k:'data',l:'Data',t:'date',v:hojeK()}],v=>{
+ for(const x of L){const f=S.merc.freq.find(y=>y.t.toLowerCase()===x.t.toLowerCase());if(f){f.n++;f.cat=x.cat}else S.merc.freq.push({t:x.t,cat:x.cat,n:1})}
+ S.merc.itens=S.merc.itens.filter(x=>!x.ok);const val=num(v.v);if(val>0)mesD(v.data.slice(0,7)).gas.push({id:uid(),desc:'Mercado',valor:val,cat:'Alimentação',data:v.data});
+ setTimeout(()=>toast(val>0?'Compra finalizada e gasto lançado em Finanças':'Compra finalizada'),0)},'Finalizar')},
 lkAdd:()=>{const n=$('#lkN').value.trim();let u=$('#lkU').value.trim();if(!n||!u)return toast('Preencha nome e endereço');if(!/^https?:\/\//i.test(u))u='https://'+u;S.links.push({id:uid(),n,u});salvar();render();refresh()},
 lkDel:d=>{S.links=S.links.filter(x=>x.id!==d.id);salvar();render();refresh()},
 modT:d=>{S.mods[d.k]=S.mods[d.k]===false;salvar();render()},
@@ -1117,6 +1180,8 @@ document.addEventListener('input',e=>{const c=e.target.dataset?.c;
 document.addEventListener('change',e=>{const t=e.target,c=t.dataset?.c;if(t.name==='rep')shRep();if(!c)return;
  if(c==='avNota'||c==='itNota')setTimeout(()=>{const a=document.activeElement,id=a?.dataset?.id,cc=a?.dataset?.c,ii=a?.dataset?.i;render();if(id&&cc){const n=document.querySelector(`[data-c="${cc}"][data-id="${id}"]${ii!=null?`[data-i="${ii}"]`:''}`);n&&n.focus()}},0);
  if(c==='descS'){S.descanso=+t.value;gravar()}
+ if(c==='estDe'||c==='estAte'){S.cron[c==='estDe'?'de':'ate']=t.value;salvar();render()}
+ if(c==='mCat'){S.merc.cat=t.value;gravar()}
  if(c==='aqS'){S.aquec=t.checked;gravar();toast(t.checked?'Aquecimento entra a partir do próximo treino':'Sem aquecimento a partir do próximo treino')}
  if(/^rel/.test(c)){if(ui.view==='ic')render()}
  if(c==='ruId'){S.ru.id=t.value;S.ru.escolhido=true;salvar();render()}
