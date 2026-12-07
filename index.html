@@ -326,7 +326,7 @@ try{const p=padrao(),l=JSON.parse(localStorage.getItem(K)||'{}');S=Object.assign
  if(!S.ic.relMig){Object.entries(S.ic.rel||{}).forEach(([k,r])=>{if(r&&(r.texto||r.link))S.ic.rels.push({id:uid(),de:k,ate:ymd(addD(pd(k),6)),titulo:'Relatório semanal',texto:r.texto||'',link:r.link||''})});S.ic.relMig=1}}catch(e){S=padrao()}
 const gravar=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const salvar=()=>{gravar();agSync();agBk();agSy()};
-const API='https://organiza.pablocasagrandeph.workers.dev',VERSAO='1.4';
+const API='https://organiza.pablocasagrandeph.workers.dev',VERSAO='1.5';
 const MARCOSC=[[10,'10 dias'],[5,'5 dias'],[2,'2 dias'],[1,'1 dia'],[0,'No dia']];
 const ui={view:'inicio',cal:new Date(hoje().getFullYear(),hoje().getMonth(),1),aba:'d',fac:'disc',fin:hojeK().slice(0,7),ruDia:null,diaK:null,tr:null,aberta:{},exN:null,relK:null,trocaI:0,trocaQ:''};
 let CARD=null;
@@ -1173,8 +1173,8 @@ ovCola:()=>form('Código do Overleaf',[{k:'t',l:'Cole o código LaTeX do arquivo
 ovSt:d=>{const t=S.ic.ov.itens.find(x=>x.id===d.id);t.st=(t.st+1)%3;salvar();render()},
 ovFeito:()=>{for(const t of S.ic.ov.itens)if(t.n===2)t.st0=t.st;salvar();render();toast('Combinado, tudo igual ao Overleaf')},
 ovLinks:()=>{const o=S.ic.ov||(S.ic.ov={});form('Links do Overleaf',[{k:'proj',l:'Link do projeto',v:o.proj||'https://overleaf.if.ufrgs.br/project/6a84bc8ad64c841b8ab2be4b'},{k:'pdf',l:'Link do PDF (opcional)',v:o.pdf||'',ph:'https://...',dica:'No Overleaf, clique com o botão direito em baixar PDF e copie o link.'}],v=>{o.proj=v.proj.trim();o.pdf=v.pdf.trim()})},
-falta:d=>{const x=S.disc.find(y=>y.id===d.id);if(+d.n<0){if(x.faltas>0){x.faltas--;(x.fdias||[]).sort().pop()}salvar();return render()}
- form('Falta em '+x.nome,[{k:'data',l:'Dia que faltou',t:'date',v:hojeK(),req:1,dica:'Aparece no calendário, pra saber que dia da semana perdeu.'}],v=>{x.faltas++;(x.fdias||(x.fdias=[])).push(v.data)},'Registrar falta')},
+falta:d=>{const x=S.disc.find(y=>y.id===d.id),fd=x.fdias||[];if(+d.n<0){if(x.faltas>0){x.faltas--;if(fd.length>x.faltas)fd.sort().pop()}salvar();return render()}
+ form('Falta em '+x.nome,[{k:'data',l:'Dia que faltou',t:'date',v:hojeK(),dica:'Aparece no calendário, pra saber que dia da semana perdeu.'},{k:'sd',l:'Não lembro o dia',t:'check',dica:'Só conta a falta, sem marcar no calendário.'},{k:'q',l:'Quantas faltas',t:'num',v:'1',dica:'Útil pra lançar de uma vez as faltas antigas sem dia.'}],v=>{const q=Math.max(1,Math.min(60,Math.round(num(v.q))||1));x.faltas+=q;if(!v.sd&&v.data)(x.fdias||(x.fdias=[])).push(v.data)},'Registrar')},
 fdDel:d=>{const x=S.disc.find(y=>y.id===d.id),i=(x.fdias||[]).indexOf(d.k);if(i<0)return;UNDO=JSON.stringify(S);x.fdias.splice(i,1);x.faltas=Math.max(0,x.faltas-1);salvar();render();refresh();toast('Falta removida',1)},
 lkEd:()=>abrir(modalLinks),
 verFaltas:()=>abrir(modalFaltas),
@@ -1295,7 +1295,7 @@ document.addEventListener('input',e=>{if(e.target.name==='n'&&$('#parcBox'))parc
  if(c==='sKg'||c==='sRp'){const ex=S.sessao.ex[+e.target.dataset.i],j=+e.target.dataset.j,x=ex.sets[j];x[c==='sKg'?'kg':'reps']=e.target.value;
   const a=ex.sets[0];if(c==='sKg'&&!x.aq&&a&&a.aq&&j===1){a.kg=metade(x.kg);const inp=document.querySelector(`[data-c=sKg][data-i="${e.target.dataset.i}"][data-j="0"]`);if(inp)inp.value=a.kg}gravar()}
  if(/^rel(Tx|Lk|Ti|De|Ate)$/.test(c)){const r=S.ic.rels.find(x=>x.id===ui.relK);if(!r)return;const f={relTx:'texto',relLk:'link',relTi:'titulo',relDe:'de',relAte:'ate'}[c];r[f]=e.target.value;if(f==='de'&&r.ate<r.de)r.ate=r.de;salvar();const h=$('#relH');if(h&&r.de)h.textContent=dur(icTot(pd(r.de).getTime(),addD(pd(r.ate||r.de),1).getTime()))+' trabalhadas nesse período'}});
-document.addEventListener('change',e=>{const t=e.target,c=t.dataset?.c;if(t.name==='area')ui.areaTocada=1;if(t.name==='tipo'&&$('#f_area')&&(t.value==='rec'||!ui.areaTocada))$('#f_area').value=TPES(t.value)?'pes':'fac';if(t.name==='rep'||t.name==='tipo'||t.name==='area')shRep();if(['n','pv'].includes(t.name)&&$('#parcBox'))parcBox();if(!c)return;
+document.addEventListener('change',e=>{const t=e.target,c=t.dataset?.c;if(t.name==='sd'&&$('#f_data'))$('#f_data').closest('label').style.display=t.checked?'none':'';if(t.name==='area')ui.areaTocada=1;if(t.name==='tipo'&&$('#f_area')&&(t.value==='rec'||!ui.areaTocada))$('#f_area').value=TPES(t.value)?'pes':'fac';if(t.name==='rep'||t.name==='tipo'||t.name==='area')shRep();if(['n','pv'].includes(t.name)&&$('#parcBox'))parcBox();if(!c)return;
  if(c==='avNota'||c==='itNota')setTimeout(()=>{const a=document.activeElement,id=a?.dataset?.id,cc=a?.dataset?.c,ii=a?.dataset?.i;render();if(id&&cc){const n=document.querySelector(`[data-c="${cc}"][data-id="${id}"]${ii!=null?`[data-i="${ii}"]`:''}`);n&&n.focus()}},0);
  if(c==='descS'){S.descanso=+t.value;gravar()}
  if(c==='mCat'){S.merc.cat=t.value;gravar()}
