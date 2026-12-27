@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-25T12:10+00:00",
+ "atualizado": "2026-12-27T12:19+00:00",
  "fonte": "https://www.ufrgs.br/prae/cardapio-restaurante-universitario/",
  "rus": [
   {
@@ -7,101 +7,101 @@
    "nome": "RU01 Anexo - RU CENTRO ANEXO / André da Rocha",
    "endereco": "Rua André da Rocha, 59 - Centro Histórico",
    "dias": {
-    "2026-12-21": {
+    "2026-12-28": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Carioca",
+       "Lagarto assado ao molho Rotti",
+       "Lentilha com Legumes",
+       "Macarrão com Ervas",
+       "Salada Verde",
+       "Chuchu com cenoura e milho",
+       "Molho de Mostarda e mel",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:15–19:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Fejão Carioca",
+       "Frango com molho mostarda",
+       "Mix de Grãos ao Sugo",
+       "Purê Misto",
+       "Salada Verde",
+       "Beterraba ralada",
+       "Molho de Ervas",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-29": {
      "almoco": {
       "horario": "11:00–14:00",
       "pratos": [
        "Arroz Branco/ Integral",
        "Feijão Preto",
-       "Sobrecoxa de frango assada",
-       "Mix de Grãos ao Sugo",
-       "Polenta",
+       "Fricassê",
+       "Strogonoff de grão de bico",
+       "Batata Palha",
        "Salada Verde",
-       "Beterraba Ralada",
-       "Molho de Ervas",
+       "Cenoura Ralada",
+       "Molho Rosé",
        "Fruta"
       ]
      },
      "janta": {
       "horario": "17:15–19:00",
-      "pratos": [
-       "Arroz branco/ Integral",
-       "Lentilha",
-       "Strogonoff bovino",
-       "Strogonoff de Proteína de Soja",
-       "Batata palha",
-       "Salada Verde",
-       "Rabanete Ralado com ervilha",
-       "Molho Agidoce",
-       "Fruta"
-      ]
-     }
-    },
-    "2026-12-22": {
-     "almoco": {
-      "horario": "11:00–14:00",
       "pratos": [
        "-",
        "Feijão Preto",
        "Arroz Carreteiro",
        "Arroz Carreteiro Vegano",
-       "Couve refogada",
+       "Repolho refogado",
        "Salada Verde",
-       "Pepino",
-       "Molho Vinagrete",
-       "Fruta"
-      ]
-     },
-     "janta": {
-      "horario": "17:15–19:00",
-      "pratos": [
-       "Arroz branco/ Integral",
-       "Feijão Preto",
-       "Sobrecoxa de frango assada",
-       "Proteína de soja ao molho barbecue",
-       "Cenoura refogada",
-       "Salada Verde",
-       "Baterraba ralada",
+       "Rabanete ralado com ervilha",
        "Molho de Alho",
-       "Fruta"
+       "Doce / Fruta"
       ]
      }
     },
-    "2026-12-23": {
+    "2026-12-30": {
      "almoco": {
       "horario": "11:00–14:00",
       "pratos": [
-       "Arroz Branco/Integral (à grega)",
-       "Feijão Carioca",
-       "Bife de Frango à Parmegiana",
-       "Lasanha de Abobrinha com Proteína de Soja",
-       "Batata Rústica",
+       "Arroz Branco/Integral",
+       "Lentilha",
+       "Lombo Assado ao molho de Bacon e Barbecue",
+       "Kafta de Soja ao molho Barbecue",
+       "Farofa Doce",
        "Salada Verde",
-       "Salada Tropical Natalina",
-       "Molho de Mostarda e mel",
+       "Salpicão",
+       "Molho Vinagrete",
        "Doce/Fruta"
       ]
      },
      "janta": {
       "horario": "17:15–19:00",
       "pratos": [
-       "Arroz Branco/Integral à grega",
-       "Feijão Carioca",
-       "Bife à Parmegiana",
-       "Lasanha de Abobrinha com proteína de soja",
-       "Batata Rústica",
+       "Arroz Branco/Integral",
+       "Lentilha",
+       "Lombo Assado ao molho de Bacon e Barbecue",
+       "Kafta de Soja ao molho Barbecue",
+       "Farofa Doce",
        "Salada Verde",
-       "Salada Tropical Natalina",
-       "Molho de Mostarda e mel",
+       "Salpicão",
+       "Molho Vinagrete",
        "Doce/Fruta"
       ]
      }
     },
-    "2026-12-24": {
+    "2026-12-31": {
      "almoco": {
       "horario": "11:00–14:00",
       "pratos": [
-       "FECHADO"
+       "Refeitório fechado nesse dia para essa refeição."
       ]
      },
      "janta": {
@@ -111,11 +111,11 @@
       ]
      }
     },
-    "2026-12-25": {
+    "2027-01-01": {
      "almoco": {
       "horario": "11:00–14:00",
       "pratos": [
-       "FECHADO"
+       "Refeitório fechado nesse dia para essa refeição."
       ]
      },
      "janta": {
@@ -132,101 +132,101 @@
    "nome": "RU02 - RU SAÚDE",
    "endereco": "Av. Ramiro Barcelos, 2500 – Santa Cecília",
    "dias": {
-    "2026-12-21": {
+    "2026-12-28": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Carioca",
+       "Lagarto assado ao molho Rotti",
+       "Lentilha com Legumes",
+       "Macarrão com Ervas",
+       "Salada Verde",
+       "Chuchu com cenoura e milho",
+       "Molho de Mostarda e mel",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Fejão Carioca",
+       "Frango com molho mostarda",
+       "Mix de Grãos ao Sugo",
+       "Purê Misto",
+       "Salada Verde",
+       "Beterraba ralada",
+       "Molho de Ervas",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-29": {
      "almoco": {
       "horario": "11:00–14:00",
       "pratos": [
        "Arroz Branco/ Integral",
        "Feijão Preto",
-       "Sobrecoxa de frango assada",
-       "Mix de Grãos ao Sugo",
-       "Polenta",
+       "Fricassê",
+       "Strogonoff de grão de bico",
+       "Batata Palha",
        "Salada Verde",
-       "Beterraba Ralada",
-       "Molho de Ervas",
+       "Cenoura Ralada",
+       "Molho Rosé",
        "Fruta"
       ]
      },
      "janta": {
       "horario": "17:30–19:00",
-      "pratos": [
-       "Arroz branco/ Integral",
-       "Lentilha",
-       "Strogonoff bovino",
-       "Strogonoff de Proteína de Soja",
-       "Batata palha",
-       "Salada Verde",
-       "Rabanete Ralado com ervilha",
-       "Molho Agidoce",
-       "Fruta"
-      ]
-     }
-    },
-    "2026-12-22": {
-     "almoco": {
-      "horario": "11:00–14:00",
       "pratos": [
        "-",
        "Feijão Preto",
        "Arroz Carreteiro",
        "Arroz Carreteiro Vegano",
-       "Couve refogada",
+       "Repolho refogado",
        "Salada Verde",
-       "Pepino",
-       "Molho Vinagrete",
-       "Fruta"
-      ]
-     },
-     "janta": {
-      "horario": "17:30–19:00",
-      "pratos": [
-       "Arroz branco/ Integral",
-       "Feijão Preto",
-       "Sobrecoxa de frango assada",
-       "Proteína de soja ao molho barbecue",
-       "Cenoura refogada",
-       "Salada Verde",
-       "Baterraba ralada",
+       "Rabanete ralado com ervilha",
        "Molho de Alho",
-       "Fruta"
+       "Doce / Fruta"
       ]
      }
     },
-    "2026-12-23": {
+    "2026-12-30": {
      "almoco": {
       "horario": "11:00–14:00",
       "pratos": [
-       "Arroz Branco/Integral (à grega)",
-       "Feijão Carioca",
-       "Bife de Frango à Parmegiana",
-       "Lasanha de Abobrinha com Proteína de Soja",
-       "Batata Rústica",
+       "Arroz Branco/Integral",
+       "Lentilha",
+       "Lombo Assado ao molho de Bacon e Barbecue",
+       "Kafta de Soja ao molho Barbecue",
+       "Farofa Doce",
        "Salada Verde",
-       "Salada Tropical Natalina",
-       "Molho de Mostarda e mel",
+       "Salpicão",
+       "Molho Vinagrete",
        "Doce/Fruta"
       ]
      },
      "janta": {
       "horario": "17:30–19:00",
       "pratos": [
-       "Arroz Branco/Integral à grega",
-       "Feijão Carioca",
-       "Bife à Parmegiana",
-       "Lasanha de Abobrinha com proteína de soja",
-       "Batata Rústica",
+       "Arroz Branco/Integral",
+       "Lentilha",
+       "Lombo Assado ao molho de Bacon e Barbecue",
+       "Kafta de Soja ao molho Barbecue",
+       "Farofa Doce",
        "Salada Verde",
-       "Salada Tropical Natalina",
-       "Molho de Mostarda e mel",
+       "Salpicão",
+       "Molho Vinagrete",
        "Doce/Fruta"
       ]
      }
     },
-    "2026-12-24": {
+    "2026-12-31": {
      "almoco": {
       "horario": "11:00–14:00",
       "pratos": [
-       "FECHADO"
+       "Refeitório fechado nesse dia para essa refeição."
       ]
      },
      "janta": {
@@ -236,11 +236,11 @@
       ]
      }
     },
-    "2026-12-25": {
+    "2027-01-01": {
      "almoco": {
       "horario": "11:00–14:00",
       "pratos": [
-       "FECHADO"
+       "Refeitório fechado nesse dia para essa refeição."
       ]
      },
      "janta": {
@@ -257,101 +257,101 @@
    "nome": "RU04 - RU AGRONOMIA",
    "endereco": "Av. Bento Gonçalves, 7712 – Agronomia",
    "dias": {
-    "2026-12-21": {
+    "2026-12-28": {
+     "almoco": {
+      "horario": "11:00–14:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Feijão Carioca",
+       "Lagarto assado ao molho Rotti",
+       "Lentilha com Legumes",
+       "Macarrão com Ervas",
+       "Salada Verde",
+       "Chuchu com cenoura e milho",
+       "Molho de Mostarda e mel",
+       "Fruta"
+      ]
+     },
+     "janta": {
+      "horario": "17:30–19:00",
+      "pratos": [
+       "Arroz Branco/ Integral",
+       "Fejão Carioca",
+       "Frango com molho mostarda",
+       "Mix de Grãos ao Sugo",
+       "Purê Misto",
+       "Salada Verde",
+       "Beterraba ralada",
+       "Molho de Ervas",
+       "Fruta"
+      ]
+     }
+    },
+    "2026-12-29": {
      "almoco": {
       "horario": "11:00–14:00",
       "pratos": [
        "Arroz Branco/ Integral",
        "Feijão Preto",
-       "Sobrecoxa de frango assada",
-       "Mix de Grãos ao Sugo",
-       "Polenta",
+       "Fricassê",
+       "Strogonoff de grão de bico",
+       "Batata Palha",
        "Salada Verde",
-       "Beterraba Ralada",
-       "Molho de Ervas",
+       "Cenoura Ralada",
+       "Molho Rosé",
        "Fruta"
       ]
      },
      "janta": {
       "horario": "17:30–19:00",
-      "pratos": [
-       "Arroz branco/ Integral",
-       "Lentilha",
-       "Strogonoff bovino",
-       "Strogonoff de Proteína de Soja",
-       "Batata palha",
-       "Salada Verde",
-       "Rabanete Ralado com ervilha",
-       "Molho Agidoce",
-       "Fruta"
-      ]
-     }
-    },
-    "2026-12-22": {
-     "almoco": {
-      "horario": "11:00–14:00",
       "pratos": [
        "-",
        "Feijão Preto",
        "Arroz Carreteiro",
        "Arroz Carreteiro Vegano",
-       "Couve refogada",
+       "Repolho refogado",
        "Salada Verde",
-       "Pepino",
-       "Molho Vinagrete",
-       "Fruta"
-      ]
-     },
-     "janta": {
-      "horario": "17:30–19:00",
-      "pratos": [
-       "Arroz branco/ Integral",
-       "Feijão Preto",
-       "Sobrecoxa de frango assada",
-       "Proteína de soja ao molho barbecue",
-       "Cenoura refogada",
-       "Salada Verde",
-       "Baterraba ralada",
+       "Rabanete ralado com ervilha",
        "Molho de Alho",
-       "Fruta"
+       "Doce / Fruta"
       ]
      }
     },
-    "2026-12-23": {
+    "2026-12-30": {
      "almoco": {
       "horario": "11:00–14:00",
       "pratos": [
-       "Arroz Branco/Integral (à grega)",
-       "Feijão Carioca",
-       "Bife de Frango à Parmegiana",
-       "Lasanha de Abobrinha com Proteína de Soja",
-       "Batata Rústica",
+       "Arroz Branco/Integral",
+       "Lentilha",
+       "Lombo Assado ao molho de Bacon e Barbecue",
+       "Kafta de Soja ao molho Barbecue",
+       "Farofa Doce",
        "Salada Verde",
-       "Salada Tropical Natalina",
-       "Molho de Mostarda e mel",
+       "Salpicão",
+       "Molho Vinagrete",
        "Doce/Fruta"
       ]
      },
      "janta": {
       "horario": "17:30–19:00",
       "pratos": [
-       "Arroz Branco/Integral à grega",
-       "Feijão Carioca",
-       "Bife à Parmegiana",
-       "Lasanha de Abobrinha com proteína de soja",
-       "Batata Rústica",
+       "Arroz Branco/Integral",
+       "Lentilha",
+       "Lombo Assado ao molho de Bacon e Barbecue",
+       "Kafta de Soja ao molho Barbecue",
+       "Farofa Doce",
        "Salada Verde",
-       "Salada Tropical Natalina",
-       "Molho de Mostarda e mel",
+       "Salpicão",
+       "Molho Vinagrete",
        "Doce/Fruta"
       ]
      }
     },
-    "2026-12-24": {
+    "2026-12-31": {
      "almoco": {
       "horario": "11:00–14:00",
       "pratos": [
-       "FECHADO"
+       "Refeitório fechado nesse dia para essa refeição."
       ]
      },
      "janta": {
@@ -361,11 +361,11 @@
       ]
      }
     },
-    "2026-12-25": {
+    "2027-01-01": {
      "almoco": {
       "horario": "11:00–14:00",
       "pratos": [
-       "FECHADO"
+       "Refeitório fechado nesse dia para essa refeição."
       ]
      },
      "janta": {
